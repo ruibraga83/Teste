@@ -9,406 +9,280 @@
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
   <style>
     :root{
-      --primary:#006600;       /* Portugal green */
-      --primary-dark:#004d00;
-      --primary-light:#008000;
-      --accent:#CC0000;        /* Portugal red */
-      --accent-soft:#e63333;
-      --gold:#FFD700;
-      --success:#10b981;
-      --warning:#f59e0b;
-      --danger:#ef4444;
-      --purple:#8b5cf6;
-      --blue:#2563eb;
-      --bg:#f0f4f0;
-      --card:#ffffff;
-      --border:#d4e6d4;
-      --text:#1e293b;
-      --text-muted:#64748b;
-      --sidebar-w:270px;
+      --primary:#006600;--primary-dark:#004d00;--primary-light:#008800;
+      --accent:#CC0000;--gold:#c8a400;
+      --success:#10b981;--warning:#f59e0b;--danger:#ef4444;--purple:#8b5cf6;--blue:#2563eb;
+      --bg:#f0f4f0;--card:#fff;--border:#d4e6d4;--text:#1e293b;--text-muted:#64748b;
+      --sidebar-w:268px;
     }
     *{margin:0;padding:0;box-sizing:border-box}
     body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);display:flex;min-height:100vh}
 
-    /* ═══════════ SETUP / CONNECT OVERLAY ═══════════ */
-    #setupOverlay{
-      position:fixed;inset:0;
-      background:linear-gradient(135deg,#004d00 0%,#006600 40%,#CC0000 100%);
-      z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;
-    }
-    .setup-box{
-      background:#fff;border-radius:24px;padding:44px 40px;width:100%;max-width:540px;
-      box-shadow:0 32px 80px rgba(0,0,0,.35);
-    }
-    .setup-brand{display:flex;align-items:center;gap:14px;margin-bottom:30px;padding-bottom:24px;border-bottom:2px solid var(--border)}
-    .brand-flag{
-      width:52px;height:52px;border-radius:14px;overflow:hidden;
-      background:linear-gradient(to right,#006600 40%,#CC0000 40%);
-      display:flex;align-items:center;justify-content:center;
-      box-shadow:0 4px 12px rgba(0,0,0,.2);flex-shrink:0;
-    }
-    .brand-flag span{color:#FFD700;font-size:22px;margin-left:6px}
-    .setup-brand-text h2{font-size:22px;font-weight:800;color:var(--primary-dark)}
-    .setup-brand-text p{font-size:12.5px;color:var(--text-muted);margin-top:2px}
-    .setup-desc{font-size:13.5px;color:var(--text-muted);line-height:1.65;margin-bottom:24px}
-    .setup-field{margin-bottom:16px}
-    .setup-field label{display:block;font-size:11.5px;font-weight:700;color:var(--text-muted);margin-bottom:7px;text-transform:uppercase;letter-spacing:.6px}
+    /* ── SETUP OVERLAY ── */
+    #setupOverlay{position:fixed;inset:0;background:linear-gradient(135deg,#004d00 0%,#006600 45%,#8b0000 100%);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px}
+    .setup-box{background:#fff;border-radius:24px;padding:40px;width:100%;max-width:520px;box-shadow:0 32px 80px rgba(0,0,0,.4)}
+    .setup-brand{display:flex;align-items:center;gap:14px;margin-bottom:28px;padding-bottom:22px;border-bottom:2px solid var(--border)}
+    .brand-shield{width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,var(--primary),var(--primary-light));display:flex;align-items:center;justify-content:center;color:#fff;font-size:24px;box-shadow:0 4px 14px rgba(0,102,0,.3);flex-shrink:0}
+    .setup-brand-text h2{font-size:21px;font-weight:800;color:var(--primary-dark)}
+    .setup-brand-text p{font-size:12px;color:var(--text-muted);margin-top:2px}
+    .setup-desc{font-size:13px;color:var(--text-muted);line-height:1.65;margin-bottom:22px}
+    .setup-field{margin-bottom:15px}
+    .setup-field label{display:block;font-size:11px;font-weight:700;color:var(--text-muted);margin-bottom:6px;text-transform:uppercase;letter-spacing:.6px}
     .setup-field input{width:100%;border:1.5px solid var(--border);border-radius:10px;padding:11px 14px;font-size:13.5px;font-family:inherit;color:var(--text);outline:none;transition:all .2s;background:#f9fdf9}
-    .setup-field input:focus{border-color:var(--primary);background:#fff;box-shadow:0 0 0 3px rgba(0,102,0,.1)}
-    .setup-field .field-hint{font-size:11px;color:var(--text-muted);margin-top:5px}
-    .setup-btn{
-      width:100%;background:linear-gradient(135deg,var(--primary),var(--primary-light));color:#fff;border:none;
-      border-radius:11px;padding:14px;font-size:14.5px;font-weight:700;
-      cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;
-      transition:all .2s;margin-top:6px;letter-spacing:.2px;
-    }
-    .setup-btn:hover{background:linear-gradient(135deg,var(--primary-dark),var(--primary));transform:translateY(-1px);box-shadow:0 6px 20px rgba(0,102,0,.3)}
-    .setup-btn:active{transform:translateY(0)}
-    .setup-btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
-    #setupError{color:var(--danger);font-size:12.5px;margin-top:12px;display:none;padding:10px 14px;background:#fef2f2;border-radius:9px;border-left:3px solid var(--danger)}
-    .setup-security{font-size:11.5px;color:var(--text-muted);margin-top:16px;line-height:1.6;background:#f9fdf9;border:1px solid var(--border);border-radius:9px;padding:11px 14px}
+    .setup-field input:focus{border-color:var(--primary);background:#fff;box-shadow:0 0 0 3px rgba(0,102,0,.08)}
+    .field-hint{font-size:11px;color:var(--text-muted);margin-top:5px;line-height:1.4}
+    .setup-btn{width:100%;background:linear-gradient(135deg,var(--primary-dark),var(--primary-light));color:#fff;border:none;border-radius:11px;padding:14px;font-size:14px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;transition:all .2s;margin-top:8px}
+    .setup-btn:hover{filter:brightness(1.1);transform:translateY(-1px);box-shadow:0 6px 20px rgba(0,102,0,.3)}
+    .setup-btn:disabled{opacity:.6;cursor:not-allowed;transform:none;filter:none}
+    #setupError{color:var(--danger);font-size:12.5px;margin-top:12px;display:none;padding:10px 14px;background:#fef2f2;border-radius:9px;border-left:3px solid var(--danger);line-height:1.5}
+    .setup-security{font-size:11px;color:var(--text-muted);margin-top:14px;line-height:1.6;background:#f9fdf9;border:1px solid var(--border);border-radius:8px;padding:10px 12px}
     .setup-security strong{color:var(--warning)}
 
-    /* ═══════════ LOADING SPLASH ═══════════ */
-    #loadingSplash{
-      position:fixed;inset:0;
-      background:linear-gradient(135deg,#004d00 0%,#006600 50%,#005500 100%);
-      z-index:8888;display:none;flex-direction:column;align-items:center;justify-content:center;gap:0;
-    }
-    .splash-logo{text-align:center;margin-bottom:40px}
-    .splash-flag{
-      width:72px;height:72px;border-radius:20px;overflow:hidden;
-      background:linear-gradient(to right,#006600 40%,#CC0000 40%);
-      display:flex;align-items:center;justify-content:center;
-      margin:0 auto 16px;box-shadow:0 8px 24px rgba(0,0,0,.3);
-    }
-    .splash-flag span{color:#FFD700;font-size:32px;margin-left:8px}
-    .splash-logo h1{color:#fff;font-size:28px;font-weight:800;letter-spacing:.5px}
-    .splash-logo p{color:rgba(255,255,255,.6);font-size:14px;margin-top:4px}
-    .splash-progress-wrap{width:320px;margin-bottom:16px}
-    .splash-progress-bg{height:6px;background:rgba(255,255,255,.15);border-radius:3px;overflow:hidden}
-    .splash-progress-fill{height:100%;background:linear-gradient(90deg,#FFD700,#fff);border-radius:3px;width:0%;transition:width .4s ease}
-    .splash-step{color:rgba(255,255,255,.7);font-size:13px;font-weight:500;text-align:center;margin-top:12px;height:20px}
-    .splash-dots{display:flex;gap:8px;margin-top:20px;justify-content:center}
-    .splash-dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.3);animation:dotPulse 1.4s infinite}
-    .splash-dot:nth-child(2){animation-delay:.2s}
-    .splash-dot:nth-child(3){animation-delay:.4s}
-    @keyframes dotPulse{0%,80%,100%{transform:scale(1);opacity:.3}40%{transform:scale(1.3);opacity:1}}
+    /* ── SPLASH LOADING ── */
+    #loadingSplash{position:fixed;inset:0;background:linear-gradient(160deg,#004d00 0%,#006600 60%,#004400 100%);z-index:8888;display:none;flex-direction:column;align-items:center;justify-content:center;gap:0}
+    .splash-logo{text-align:center;margin-bottom:36px}
+    .splash-icon{width:72px;height:72px;border-radius:20px;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:34px}
+    .splash-logo h1{color:#fff;font-size:26px;font-weight:800}
+    .splash-logo p{color:rgba(255,255,255,.55);font-size:13px;margin-top:4px}
+    .splash-progress-wrap{width:340px;margin-bottom:14px}
+    .splash-track{height:7px;background:rgba(255,255,255,.15);border-radius:4px;overflow:hidden}
+    .splash-fill{height:100%;background:linear-gradient(90deg,rgba(255,255,255,.4),#fff);border-radius:4px;width:0%;transition:width .5s ease}
+    .splash-pct{color:rgba(255,255,255,.6);font-size:12px;text-align:right;margin-top:6px;font-weight:600}
+    .splash-step{color:rgba(255,255,255,.75);font-size:13px;font-weight:500;text-align:center;margin-top:10px;min-height:20px;transition:opacity .3s}
+    .splash-page-info{color:rgba(255,255,255,.45);font-size:11.5px;text-align:center;margin-top:6px;min-height:16px}
+    .splash-dots{display:flex;gap:8px;margin-top:22px;justify-content:center}
+    .splash-dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.25);animation:dp 1.4s infinite}
+    .splash-dot:nth-child(2){animation-delay:.2s}.splash-dot:nth-child(3){animation-delay:.4s}
+    @keyframes dp{0%,80%,100%{transform:scale(1);opacity:.25}40%{transform:scale(1.4);opacity:1}}
 
-    /* ═══════════ INLINE LOADING (table/chart refresh) ═══════════ */
-    .section-loader{display:none;align-items:center;justify-content:center;gap:12px;padding:40px;color:var(--text-muted);font-size:13.5px;font-weight:500}
-    .section-loader .mini-spin{width:22px;height:22px;border:3px solid var(--border);border-top-color:var(--primary);border-radius:50%;animation:spin .8s linear infinite;flex-shrink:0}
-    .section-loader.active{display:flex}
+    /* ── INLINE LOADERS ── */
+    .sec-loader{display:none;align-items:center;justify-content:center;gap:10px;padding:36px 24px;color:var(--text-muted);font-size:13px;font-weight:500}
+    .sec-loader .ms{width:20px;height:20px;border:2.5px solid var(--border);border-top-color:var(--primary);border-radius:50%;animation:spin .8s linear infinite;flex-shrink:0}
+    .sec-loader.on{display:flex}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .spin-anim{animation:spin .9s linear infinite}
 
-    /* ═══════════ TOAST ═══════════ */
-    #toast{
-      position:fixed;bottom:28px;right:28px;z-index:7777;
-      background:var(--primary-dark);color:#fff;padding:13px 20px;border-radius:12px;
-      font-size:13.5px;font-weight:600;display:none;align-items:center;gap:10px;
-      box-shadow:0 8px 28px rgba(0,0,0,.25);max-width:360px;
-    }
-    .toast-icon{font-size:16px;flex-shrink:0}
-    @keyframes toastIn{from{transform:translateY(16px);opacity:0}to{transform:translateY(0);opacity:1}}
+    /* ── TOAST ── */
+    #toast{position:fixed;bottom:26px;right:26px;z-index:7777;padding:12px 18px;border-radius:12px;font-size:13px;font-weight:600;display:none;align-items:center;gap:10px;box-shadow:0 8px 28px rgba(0,0,0,.22);max-width:380px;color:#fff}
+    @keyframes toastIn{from{transform:translateY(14px);opacity:0}to{transform:translateY(0);opacity:1}}
 
-    /* ═══════════ SIDEBAR ═══════════ */
-    .sidebar{
-      width:var(--sidebar-w);
-      background:linear-gradient(180deg,var(--primary-dark) 0%,var(--primary) 100%);
-      min-height:100vh;display:flex;flex-direction:column;
-      position:fixed;top:0;left:0;bottom:0;z-index:100;
-    }
-    .sidebar-logo{
-      padding:22px 20px 18px;
-      border-bottom:1px solid rgba(255,255,255,.12);
-    }
-    .sidebar-brand{display:flex;align-items:center;gap:12px;margin-bottom:2px}
-    .sidebar-flag{
-      width:40px;height:40px;border-radius:9px;overflow:hidden;
-      background:linear-gradient(to right,rgba(255,255,255,.2) 40%,var(--accent) 40%);
-      display:flex;align-items:center;justify-content:center;flex-shrink:0;
-    }
-    .sidebar-flag span{color:#FFD700;font-size:17px;margin-left:4px}
-    .sidebar-logo h2{color:#fff;font-size:15.5px;font-weight:800;line-height:1.2}
-    .sidebar-logo p{color:rgba(255,255,255,.45);font-size:10.5px;margin-top:3px}
-    .airport-selector{
-      margin-top:12px;
-      background:rgba(255,255,255,.08);
-      border:1px solid rgba(255,255,255,.15);
-      border-radius:8px;padding:7px 10px;
-      color:#fff;font-size:12px;font-family:inherit;
-      width:100%;cursor:pointer;outline:none;
-    }
-    .airport-selector option{background:var(--primary-dark);color:#fff}
-    .sidebar-nav{padding:14px 0;flex:1;overflow-y:auto}
-    .nav-section-label{color:rgba(255,255,255,.3);font-size:9.5px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;padding:12px 20px 5px}
-    .nav-item{
-      display:flex;align-items:center;gap:11px;padding:10px 20px;
-      color:rgba(255,255,255,.6);font-size:13px;font-weight:500;cursor:pointer;
-      border-left:3px solid transparent;transition:all .2s;
-    }
-    .nav-item:hover,.nav-item.active{color:#fff;background:rgba(255,255,255,.1);border-left-color:var(--gold)}
+    /* ── SIDEBAR ── */
+    .sidebar{width:var(--sidebar-w);background:linear-gradient(180deg,#004400 0%,#006600 100%);min-height:100vh;display:flex;flex-direction:column;position:fixed;top:0;left:0;bottom:0;z-index:100}
+    .sidebar-logo{padding:20px 18px 16px;border-bottom:1px solid rgba(255,255,255,.1)}
+    .sidebar-brand{display:flex;align-items:center;gap:11px;margin-bottom:12px}
+    .sb-icon{width:38px;height:38px;border-radius:9px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0}
+    .sidebar-logo h2{color:#fff;font-size:15px;font-weight:800;line-height:1.2}
+    .sidebar-logo p{color:rgba(255,255,255,.4);font-size:10.5px;margin-top:2px}
+    .airport-selector{width:100%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:7px 10px;color:#fff;font-size:11.5px;font-family:inherit;cursor:pointer;outline:none}
+    .airport-selector option{background:#004400;color:#fff}
+    .sidebar-nav{padding:12px 0;flex:1;overflow-y:auto}
+    .nav-section-label{color:rgba(255,255,255,.28);font-size:9.5px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;padding:11px 18px 4px}
+    .nav-item{display:flex;align-items:center;gap:11px;padding:10px 18px;color:rgba(255,255,255,.58);font-size:13px;font-weight:500;cursor:pointer;border-left:3px solid transparent;transition:all .18s}
+    .nav-item:hover,.nav-item.active{color:#fff;background:rgba(255,255,255,.09);border-left-color:var(--gold)}
     .nav-item i{width:17px;text-align:center;font-size:13px;flex-shrink:0}
-    .nav-badge{margin-left:auto;background:var(--accent);color:#fff;font-size:9.5px;padding:2px 7px;border-radius:20px;font-weight:700}
-    .sidebar-footer{padding:14px 20px;border-top:1px solid rgba(255,255,255,.12)}
+    .nav-badge{margin-left:auto;background:var(--accent);color:#fff;font-size:9px;padding:2px 7px;border-radius:20px;font-weight:700}
+    .sidebar-footer{padding:14px 18px;border-top:1px solid rgba(255,255,255,.1)}
     .user-info{display:flex;align-items:center;gap:10px}
-    .user-avatar{width:34px;height:34px;background:var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:800;flex-shrink:0}
+    .user-avatar{width:32px;height:32px;background:var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:800;flex-shrink:0}
     .user-details p{color:#fff;font-size:12px;font-weight:600}
-    .user-details span{color:rgba(255,255,255,.4);font-size:10.5px}
-    .conn-pill{
-      display:inline-flex;align-items:center;gap:5px;
-      background:rgba(255,255,255,.08);border-radius:20px;
-      padding:3px 10px;font-size:10px;color:rgba(255,255,255,.5);
-      margin-top:6px;
-    }
-    .conn-dot{width:6px;height:6px;border-radius:50%;background:#ccc}
+    .user-details span{color:rgba(255,255,255,.38);font-size:10px}
+    .conn-pill{display:inline-flex;align-items:center;gap:5px;margin-top:6px;background:rgba(255,255,255,.07);border-radius:20px;padding:3px 10px;font-size:10px;color:rgba(255,255,255,.45)}
+    .conn-dot{width:6px;height:6px;border-radius:50%;background:#64748b}
     .conn-dot.live{background:#10b981;animation:pulse 1.5s infinite}
-
-    /* ═══════════ MAIN ═══════════ */
-    .main{margin-left:var(--sidebar-w);flex:1;display:flex;flex-direction:column}
-
-    /* ═══════════ TOPBAR ═══════════ */
-    .topbar{
-      background:var(--card);border-bottom:1px solid var(--border);
-      padding:0 28px;height:66px;display:flex;align-items:center;justify-content:space-between;
-      position:sticky;top:0;z-index:50;
-    }
-    .topbar-left h1{font-size:19px;font-weight:800;color:var(--primary-dark)}
-    .topbar-left p{font-size:11.5px;color:var(--text-muted)}
-    .topbar-right{display:flex;align-items:center;gap:12px}
-    .topbar-btn{width:36px;height:36px;border-radius:8px;border:1px solid var(--border);background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--text-muted);font-size:14px;transition:all .2s;position:relative}
-    .topbar-btn:hover{background:var(--bg);color:var(--primary)}
-    .notif-dot{position:absolute;top:6px;right:7px;width:7px;height:7px;background:var(--danger);border-radius:50%;border:1.5px solid #fff}
-    .date-badge{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:6px 12px;font-size:11.5px;color:var(--text-muted);font-weight:500;white-space:nowrap}
-    .refresh-btn{background:var(--primary);color:#fff;border:none;border-radius:8px;padding:8px 16px;font-size:12.5px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:7px;transition:all .2s}
-    .refresh-btn:hover{background:var(--primary-dark)}
-    .status-row{display:flex;align-items:center;gap:6px}
-    .live-dot{width:8px;height:8px;border-radius:50%;background:var(--success);animation:pulse 1.5s infinite}
-    .live-dot.offline{background:#ccc;animation:none}
-    .live-label{font-size:11px;font-weight:700;color:var(--success)}
-    .live-label.offline{color:var(--text-muted)}
     @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
 
-    /* ═══════════ CONTENT ═══════════ */
-    .content{padding:22px 26px;flex:1}
-    .page-section{display:none}
-    .page-section.active{display:block}
+    /* ── MAIN / TOPBAR ── */
+    .main{margin-left:var(--sidebar-w);flex:1;display:flex;flex-direction:column}
+    .topbar{background:var(--card);border-bottom:1px solid var(--border);padding:0 26px;height:64px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50}
+    .topbar-left h1{font-size:18px;font-weight:800;color:var(--primary-dark)}
+    .topbar-left p{font-size:11px;color:var(--text-muted)}
+    .topbar-right{display:flex;align-items:center;gap:11px}
+    .topbar-btn{width:36px;height:36px;border-radius:8px;border:1px solid var(--border);background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--text-muted);font-size:14px;transition:all .18s;position:relative}
+    .topbar-btn:hover{background:var(--bg);color:var(--primary)}
+    .notif-dot{position:absolute;top:6px;right:7px;width:7px;height:7px;background:var(--danger);border-radius:50%;border:1.5px solid #fff}
+    .date-badge{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:6px 12px;font-size:11px;color:var(--text-muted);font-weight:500;white-space:nowrap}
+    .refresh-btn{background:var(--primary);color:#fff;border:none;border-radius:8px;padding:8px 15px;font-size:12px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:6px;transition:all .18s}
+    .refresh-btn:hover{background:var(--primary-dark)}
+    .status-row{display:flex;align-items:center;gap:6px}
+    .live-dot{width:8px;height:8px;border-radius:50%;background:#94a3b8}
+    .live-dot.online{background:var(--success);animation:pulse 1.5s infinite}
+    .live-label{font-size:11px;font-weight:700;color:var(--text-muted)}
+    .live-label.online{color:var(--success)}
+    .pt-stripe{height:3px;background:linear-gradient(to right,#006600 0%,#006600 38%,#c8a400 38%,#c8a400 42%,#CC0000 42%);position:sticky;top:64px;z-index:49}
 
-    /* ═══════════ FILTER BAR ═══════════ */
-    .filter-bar{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:13px 18px;display:flex;align-items:center;gap:12px;margin-bottom:22px;flex-wrap:wrap}
-    .filter-bar label{font-size:11.5px;font-weight:700;color:var(--text-muted);white-space:nowrap}
-    .filter-select{border:1px solid var(--border);border-radius:8px;padding:7px 11px;font-size:12.5px;font-family:inherit;color:var(--text);background:var(--bg);cursor:pointer;outline:none;transition:border .2s}
+    /* ── CONTENT ── */
+    .content{padding:20px 24px;flex:1}
+    .page-section{display:none}.page-section.active{display:block}
+
+    /* ── FILTER BAR ── */
+    .filter-bar{background:var(--card);border:1px solid var(--border);border-radius:13px;padding:12px 16px;display:flex;align-items:center;gap:11px;margin-bottom:20px;flex-wrap:wrap}
+    .filter-bar label{font-size:11px;font-weight:700;color:var(--text-muted);white-space:nowrap}
+    .filter-select{border:1px solid var(--border);border-radius:7px;padding:6px 10px;font-size:12px;font-family:inherit;color:var(--text);background:var(--bg);cursor:pointer;outline:none;transition:border .18s}
     .filter-select:focus{border-color:var(--primary)}
-    .filter-divider{width:1px;height:26px;background:var(--border);flex-shrink:0}
-    .search-wrap{display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:7px 12px;flex:1;min-width:160px}
+    .filter-divider{width:1px;height:24px;background:var(--border);flex-shrink:0}
+    .search-wrap{display:flex;align-items:center;gap:7px;background:var(--bg);border:1px solid var(--border);border-radius:7px;padding:6px 11px;flex:1;min-width:150px}
     .search-wrap i{color:var(--text-muted);font-size:12px}
-    .search-wrap input{border:none;background:transparent;font-size:12.5px;font-family:inherit;color:var(--text);outline:none;width:100%}
+    .search-wrap input{border:none;background:transparent;font-size:12px;font-family:inherit;color:var(--text);outline:none;width:100%}
 
-    /* ═══════════ KPI CARDS ═══════════ */
-    .kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:15px;margin-bottom:22px}
-    .kpi-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s;cursor:default}
-    .kpi-card:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(0,0,0,.09)}
-    .kpi-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;border-radius:16px 16px 0 0}
-    .kpi-card.green::before{background:var(--primary)}
-    .kpi-card.red::before{background:var(--accent)}
-    .kpi-card.yellow::before{background:var(--warning)}
-    .kpi-card.blue::before{background:var(--blue)}
-    .kpi-card.purple::before{background:var(--purple)}
-    .kpi-card.teal::before{background:#0ea5e9}
-    .kpi-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px}
-    .kpi-icon{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px}
-    .kpi-icon.green{background:#f0fdf4;color:var(--primary)}
-    .kpi-icon.red{background:#fef2f2;color:var(--accent)}
-    .kpi-icon.yellow{background:#fffbeb;color:var(--warning)}
-    .kpi-icon.blue{background:#eff6ff;color:var(--blue)}
-    .kpi-icon.purple{background:#f5f3ff;color:var(--purple)}
-    .kpi-icon.teal{background:#f0f9ff;color:#0ea5e9}
-    .kpi-trend{display:flex;align-items:center;gap:4px;font-size:11px;font-weight:700;padding:3px 8px;border-radius:20px}
-    .kpi-trend.up{background:#fef2f2;color:var(--danger)}
-    .kpi-trend.down{background:#f0fdf4;color:var(--success)}
-    .kpi-trend.flat{background:#f8fafc;color:var(--text-muted)}
-    .kpi-value{font-size:34px;font-weight:800;color:var(--text);line-height:1;margin-bottom:4px}
-    .kpi-value.loading{font-size:20px;color:var(--text-muted);font-weight:400}
+    /* ── KPI CARDS ── */
+    .kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:20px}
+    .kpi-card{background:var(--card);border:1px solid var(--border);border-radius:15px;padding:18px;position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s}
+    .kpi-card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(0,0,0,.08)}
+    .kpi-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;border-radius:15px 15px 0 0}
+    .kpi-card.c-green::before{background:var(--primary)}.kpi-card.c-red::before{background:var(--accent)}
+    .kpi-card.c-yellow::before{background:var(--warning)}.kpi-card.c-blue::before{background:var(--blue)}
+    .kpi-card.c-purple::before{background:var(--purple)}.kpi-card.c-teal::before{background:#0ea5e9}
+    .kpi-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:12px}
+    .kpi-icon{width:40px;height:40px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:17px}
+    .kpi-icon.c-green{background:#f0fdf4;color:var(--primary)}.kpi-icon.c-red{background:#fef2f2;color:var(--accent)}
+    .kpi-icon.c-yellow{background:#fffbeb;color:var(--warning)}.kpi-icon.c-blue{background:#eff6ff;color:var(--blue)}
+    .kpi-icon.c-purple{background:#f5f3ff;color:var(--purple)}.kpi-icon.c-teal{background:#f0f9ff;color:#0ea5e9}
+    .kpi-value{font-size:32px;font-weight:800;color:var(--text);line-height:1;margin-bottom:3px}
     .kpi-label{font-size:12px;color:var(--text-muted);font-weight:600}
-    .kpi-sub{font-size:10.5px;color:var(--text-muted);margin-top:8px;padding-top:8px;border-top:1px solid var(--border)}
-    .kpi-skeleton{height:34px;background:linear-gradient(90deg,#f0f0f0 25%,#e0e8e0 50%,#f0f0f0 75%);background-size:200% 100%;border-radius:6px;animation:shimmer 1.5s infinite}
+    .kpi-sub{font-size:10.5px;color:var(--text-muted);margin-top:7px;padding-top:7px;border-top:1px solid var(--border)}
+    .kpi-skeleton{height:32px;background:linear-gradient(90deg,#eef4ee 25%,#ddeedd 50%,#eef4ee 75%);background-size:200% 100%;border-radius:6px;animation:shimmer 1.5s infinite;width:80px}
     @keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
 
-    /* ═══════════ CHART CARDS ═══════════ */
-    .charts-row{display:grid;grid-template-columns:2fr 1fr;gap:15px;margin-bottom:22px}
-    .charts-row2{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-bottom:22px}
-    .charts-row3{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-bottom:22px}
-    .chart-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px;position:relative}
-    .card-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:16px}
-    .card-header h3{font-size:14.5px;font-weight:700;color:var(--text)}
-    .card-header p{font-size:11.5px;color:var(--text-muted);margin-top:2px}
-    .chart-placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;height:160px;gap:10px;color:var(--text-muted)}
-    .chart-placeholder i{font-size:32px;opacity:.2}
-    .chart-placeholder p{font-size:12px;opacity:.5}
+    /* ── CHARTS ── */
+    .charts-row{display:grid;grid-template-columns:2fr 1fr;gap:14px;margin-bottom:20px}
+    .charts-row2{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px}
+    .charts-row3{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px}
+    .chart-card{background:var(--card);border:1px solid var(--border);border-radius:15px;padding:20px;position:relative}
+    .card-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px}
+    .card-header h3{font-size:14px;font-weight:700;color:var(--text)}
+    .card-header p{font-size:11px;color:var(--text-muted);margin-top:2px}
+    .chart-ph{display:flex;flex-direction:column;align-items:center;justify-content:center;height:150px;gap:10px;color:var(--text-muted)}
+    .chart-ph i{font-size:30px;opacity:.18}.chart-ph p{font-size:12px;opacity:.4}
 
-    /* ═══════════ TABLE ═══════════ */
-    .table-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px;margin-bottom:22px}
-    .table-actions{display:flex;gap:8px;flex-wrap:wrap}
-    .tbl-btn{padding:6px 12px;border-radius:7px;font-size:12px;font-weight:600;border:1px solid var(--border);background:transparent;cursor:pointer;color:var(--text-muted);display:flex;align-items:center;gap:5px;transition:all .2s;white-space:nowrap}
-    .tbl-btn:hover{background:var(--bg);color:var(--primary)}
-    .tbl-btn.primary{background:var(--primary);color:#fff;border-color:var(--primary)}
-    .tbl-btn.primary:hover{background:var(--primary-dark)}
-    .tbl-btn.danger{background:var(--accent);color:#fff;border-color:var(--accent)}
-    table{width:100%;border-collapse:collapse;margin-top:4px}
-    th{background:var(--bg);padding:9px 13px;text-align:left;font-size:11px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;border-bottom:1px solid var(--border)}
-    td{padding:11px 13px;font-size:12.5px;border-bottom:1px solid var(--border);vertical-align:middle}
-    tr:last-child td{border-bottom:none}
-    tr:hover td{background:#f8fbf8}
-    .badge{display:inline-flex;align-items:center;gap:3px;padding:3px 9px;border-radius:20px;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.3px;white-space:nowrap}
-    .badge.critical{background:#fef2f2;color:#dc2626}
-    .badge.high{background:#fff7ed;color:#ea580c}
-    .badge.medium{background:#fffbeb;color:#d97706}
-    .badge.low{background:#f0fdf4;color:#16a34a}
-    .badge.open{background:#eff6ff;color:#2563eb}
-    .badge.closed{background:#f0fdf4;color:#16a34a}
+    /* ── TABLE ── */
+    .table-card{background:var(--card);border:1px solid var(--border);border-radius:15px;padding:20px;margin-bottom:20px}
+    .table-actions{display:flex;gap:7px;flex-wrap:wrap}
+    .tbl-btn{padding:6px 11px;border-radius:7px;font-size:11.5px;font-weight:600;border:1px solid var(--border);background:transparent;cursor:pointer;color:var(--text-muted);display:flex;align-items:center;gap:5px;transition:all .18s;white-space:nowrap}
+    .tbl-btn:hover{background:var(--bg);color:var(--primary)}.tbl-btn.primary{background:var(--primary);color:#fff;border-color:var(--primary)}.tbl-btn.primary:hover{background:var(--primary-dark)}
+    table{width:100%;border-collapse:collapse;font-size:12.5px}
+    th{background:var(--bg);padding:9px 12px;text-align:left;font-size:10.5px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;border-bottom:1px solid var(--border)}
+    td{padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:middle}
+    tr:last-child td{border-bottom:none}tr:hover td{background:#f7fbf7}
+    .badge{display:inline-flex;align-items:center;padding:3px 8px;border-radius:20px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.3px;white-space:nowrap}
+    .badge.critical{background:#fef2f2;color:#dc2626}.badge.high{background:#fff7ed;color:#ea580c}
+    .badge.medium{background:#fffbeb;color:#d97706}.badge.low{background:#f0fdf4;color:#16a34a}
+    .badge.open{background:#eff6ff;color:#2563eb}.badge.closed{background:#f0fdf4;color:#16a34a}
     .badge.inprog{background:#faf5ff;color:#7c3aed}
-    .badge.positive{background:#f0fdf4;color:#16a34a}
-    .badge.negative{background:#fef2f2;color:#dc2626}
-    .id-chip{font-family:monospace;font-size:11px;font-weight:700;color:var(--primary);background:#f0fdf4;padding:2px 7px;border-radius:5px;border:1px solid #d4e6d4}
 
-    /* ═══════════ BOTTOM ROW LISTS ═══════════ */
-    .bottom-row{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-bottom:22px}
+    /* ── LISTS ── */
+    .bottom-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px}
     .info-list{list-style:none}
-    .info-list li{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);font-size:13px}
+    .info-list li{display:flex;align-items:center;gap:11px;padding:9px 0;border-bottom:1px solid var(--border)}
     .info-list li:last-child{border-bottom:none}
-    .info-list .il-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0}
-    .info-list .il-text{flex:1}
-    .info-list .il-text strong{font-weight:600;display:block;font-size:12.5px}
-    .info-list .il-text span{color:var(--text-muted);font-size:11px}
-    .info-list .il-val{font-weight:800;font-size:15px}
+    .il-icon{width:30px;height:30px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0}
+    .il-text{flex:1}.il-text strong{display:block;font-size:12.5px;font-weight:600}
+    .il-text span{color:var(--text-muted);font-size:11px}
+    .il-val{font-weight:800;font-size:15px}
 
-    /* ═══════════ HEATMAP ═══════════ */
-    .heatmap-grid{display:grid;grid-template-columns:110px repeat(5,1fr);gap:5px;margin-top:6px}
-    .hm-label{font-size:10px;color:var(--text-muted);font-weight:600;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;line-height:1.2}
-    .hm-header{font-size:10px;color:var(--text-muted);font-weight:700;text-align:center;padding:4px 2px;text-transform:uppercase;letter-spacing:.3px}
+    /* ── HEATMAP ── */
+    .heatmap-grid{display:grid;grid-template-columns:106px repeat(5,1fr);gap:4px;margin-top:6px}
+    .hm-label{font-size:9.5px;color:var(--text-muted);font-weight:600;display:flex;align-items:center;justify-content:flex-end;padding-right:7px;line-height:1.2}
+    .hm-header{font-size:9.5px;color:var(--text-muted);font-weight:700;text-align:center;padding:4px 2px;text-transform:uppercase;letter-spacing:.3px}
     .hm-cell{aspect-ratio:1;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;cursor:default;transition:transform .15s;color:#fff}
     .hm-cell:hover{transform:scale(1.1)}
-    .hm-0{background:#f1f5f9;color:var(--text-muted)}
-    .hm-1{background:#fef9c3;color:#92400e}
-    .hm-2{background:#fed7aa;color:#9a3412}
-    .hm-3{background:#fca5a5;color:#7f1d1d}
-    .hm-4{background:#f87171;color:#fff}
-    .hm-5{background:#dc2626;color:#fff}
+    .hm-0{background:#f1f5f9;color:var(--text-muted)}.hm-1{background:#fef9c3;color:#92400e}
+    .hm-2{background:#fed7aa;color:#9a3412}.hm-3{background:#fca5a5;color:#7f1d1d}
+    .hm-4{background:#f87171;color:#fff}.hm-5{background:#dc2626;color:#fff}
 
-    /* ═══════════ AIRPORT CARDS ═══════════ */
-    .airport-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px;margin-bottom:22px}
-    .airport-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;cursor:pointer;transition:all .2s;border-top:4px solid var(--primary)}
-    .airport-card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,102,0,.12)}
-    .airport-card.active-ap{border-top-color:var(--accent);box-shadow:0 4px 16px rgba(204,0,0,.15)}
-    .airport-card h4{font-size:14px;font-weight:700;color:var(--text);margin-bottom:4px}
-    .airport-card p{font-size:11.5px;color:var(--text-muted)}
-    .airport-card .ap-stat{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
-    .airport-card .ap-stat span{font-size:11px;color:var(--text-muted)}
-    .airport-card .ap-stat strong{font-size:18px;font-weight:800;color:var(--primary)}
-    .ap-iata{display:inline-block;background:var(--primary);color:#fff;font-size:10px;font-weight:800;padding:2px 7px;border-radius:5px;margin-bottom:6px;letter-spacing:1px}
+    /* ── AIRPORT CARDS ── */
+    .airport-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-bottom:20px}
+    .airport-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;cursor:pointer;transition:all .2s;border-top:4px solid var(--primary)}
+    .airport-card:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(0,102,0,.1)}
+    .airport-card.active-ap{border-top-color:var(--accent)}
+    .ap-iata{display:inline-block;background:var(--primary);color:#fff;font-size:10px;font-weight:800;padding:2px 7px;border-radius:5px;margin-bottom:5px;letter-spacing:.8px}
+    .airport-card h4{font-size:13.5px;font-weight:700;color:var(--text);margin-bottom:3px}
+    .airport-card p{font-size:11px;color:var(--text-muted)}
+    .ap-stat{display:flex;align-items:center;justify-content:space-between;margin-top:10px}
+    .ap-stat span{font-size:11px;color:var(--text-muted)}.ap-stat strong{font-size:17px;font-weight:800;color:var(--primary)}
 
-    /* ═══════════ EMPTY STATE ═══════════ */
-    .empty-state{text-align:center;padding:52px 24px;color:var(--text-muted)}
-    .empty-state i{font-size:44px;margin-bottom:14px;opacity:.2;color:var(--primary)}
-    .empty-state h4{font-size:16px;font-weight:600;margin-bottom:6px;opacity:.5}
-    .empty-state p{font-size:13px;opacity:.4}
+    /* ── EMPTY STATE ── */
+    .empty-state{text-align:center;padding:48px 24px;color:var(--text-muted)}
+    .empty-state i{font-size:38px;margin-bottom:12px;opacity:.18;display:block;color:var(--primary)}
+    .empty-state h4{font-size:15px;font-weight:600;margin-bottom:5px;opacity:.45}
+    .empty-state p{font-size:12.5px;opacity:.35}
 
-    /* ═══════════ MISC ═══════════ */
-    @keyframes spin{to{transform:rotate(360deg)}}
-    .spin{animation:spin .9s linear infinite}
-    ::-webkit-scrollbar{width:5px}
-    ::-webkit-scrollbar-thumb{background:#c9dbc9;border-radius:3px}
-
-    /* ═══════════ RESPONSIVE ═══════════ */
+    /* ── RESPONSIVE ── */
     @media(max-width:1100px){.charts-row{grid-template-columns:1fr}.charts-row2{grid-template-columns:1fr 1fr}.bottom-row{grid-template-columns:1fr}}
     @media(max-width:768px){.sidebar{transform:translateX(-100%)}.main{margin-left:0}.charts-row2{grid-template-columns:1fr}.kpi-grid{grid-template-columns:repeat(2,1fr)}.content{padding:14px}}
-
-    /* ═══════════ PORTUGAL HEADER STRIPE ═══════════ */
-    .pt-stripe{height:4px;background:linear-gradient(to right,var(--primary) 0%,var(--primary) 38%,var(--gold) 38%,var(--gold) 42%,var(--accent) 42%,var(--accent) 100%);width:100%;position:sticky;top:66px;z-index:49}
+    ::-webkit-scrollbar{width:5px}::-webkit-scrollbar-thumb{background:#c4d8c4;border-radius:3px}
   </style>
 </head>
 <body>
 
-<!-- ═══════════════ CONNECT OVERLAY ═══════════════ -->
+<!-- ════════════════ SETUP OVERLAY ════════════════ -->
 <div id="setupOverlay">
   <div class="setup-box">
     <div class="setup-brand">
-      <div class="brand-flag"><span>⚓</span></div>
+      <div class="brand-shield"><i class="fas fa-shield-halved"></i></div>
       <div class="setup-brand-text">
         <h2>Portugal Safety Dashboard</h2>
         <p>Groundlink HSE — Airport Operations Portal</p>
       </div>
     </div>
-    <p class="setup-desc">Connect your Smartsheet safety data to load live HSE reports, incident analysis and trend data across all Portuguese airport operations.</p>
+    <p class="setup-desc">Connect your Smartsheet to load live HSE reports, incident analysis and trend data across all Portuguese airport operations. Your credentials are stored only in your browser session.</p>
     <div class="setup-field">
       <label>Smartsheet API Token</label>
       <input type="password" id="apiTokenInput" placeholder="Paste your API token here…" autocomplete="off"/>
-      <div class="field-hint">Generate from: Smartsheet → Account → Personal Settings → API Access</div>
+      <div class="field-hint">Smartsheet → click your avatar → Personal Settings → API Access → Generate new access token</div>
     </div>
     <div class="setup-field">
-      <label>Sheet ID <span style="font-weight:400;text-transform:none;letter-spacing:0">(numeric, found in File → Properties)</span></label>
-      <input type="text" id="sheetIdInput" placeholder="e.g. 3932034054809476" autocomplete="off"/>
-      <div class="field-hint">Open your sheet → File → Properties → copy the numeric Sheet ID</div>
+      <label>Sheet ID <span style="font-weight:400;text-transform:none;letter-spacing:0">(numeric only)</span></label>
+      <input type="text" id="sheetIdInput" placeholder="e.g.  3932034054809476" autocomplete="off" oninput="this.value=this.value.replace(/[^0-9]/g,'')"/>
+      <div class="field-hint">Open your sheet → File → Properties → copy the long numeric Sheet ID</div>
     </div>
     <button class="setup-btn" id="connectBtn" onclick="connectSheet()">
-      <i class="fas fa-plug"></i> Connect & Load Safety Data
+      <i class="fas fa-plug"></i> Connect &amp; Load Safety Data
     </button>
     <div id="setupError"></div>
-    <div class="setup-security">
-      <strong>⚠ Security Reminder:</strong> Never share your API token in emails or chats. Use a dedicated read-only token and revoke it when not in use. Your token is stored only in your browser session memory.
-    </div>
+    <div class="setup-security"><strong>⚠ Security:</strong> Never share API tokens in public chats or emails. Generate a dedicated read-only token and revoke it when not needed.</div>
   </div>
 </div>
 
-<!-- ═══════════════ LOADING SPLASH ═══════════════ -->
+<!-- ════════════════ LOADING SPLASH ════════════════ -->
 <div id="loadingSplash">
   <div class="splash-logo">
-    <div class="splash-flag"><span>⚓</span></div>
+    <div class="splash-icon">🛡️</div>
     <h1>Portugal Safety Dashboard</h1>
-    <p>Groundlink HSE — Loading your data…</p>
+    <p>Groundlink HSE — fetching your data…</p>
   </div>
   <div class="splash-progress-wrap">
-    <div class="splash-progress-bg">
-      <div class="splash-progress-fill" id="splashProgress"></div>
-    </div>
+    <div class="splash-track"><div class="splash-fill" id="splashFill"></div></div>
+    <div class="splash-pct" id="splashPct">0%</div>
   </div>
-  <div class="splash-step" id="splashStep">Initialising connection…</div>
-  <div class="splash-dots">
-    <div class="splash-dot"></div>
-    <div class="splash-dot"></div>
-    <div class="splash-dot"></div>
-  </div>
+  <div class="splash-step" id="splashStep">Initialising…</div>
+  <div class="splash-page-info" id="splashPageInfo"></div>
+  <div class="splash-dots"><div class="splash-dot"></div><div class="splash-dot"></div><div class="splash-dot"></div></div>
 </div>
 
-<!-- ═══════════════ TOAST ═══════════════ -->
-<div id="toast">
-  <span class="toast-icon" id="toastIcon">✓</span>
-  <span id="toastMsg"></span>
-</div>
+<!-- ════════════════ TOAST ════════════════ -->
+<div id="toast"><i id="toastIcon" class="fas fa-circle-check"></i><span id="toastMsg"></span></div>
 
-<!-- ═══════════════ SIDEBAR ═══════════════ -->
+<!-- ════════════════ SIDEBAR ════════════════ -->
 <aside class="sidebar">
   <div class="sidebar-logo">
     <div class="sidebar-brand">
-      <div class="sidebar-flag"><span>⚓</span></div>
-      <div>
-        <h2>Portugal Safety</h2>
-        <p>Groundlink HSE Portal</p>
-      </div>
+      <div class="sb-icon">🛡️</div>
+      <div><h2>Portugal Safety</h2><p>Groundlink HSE Portal</p></div>
     </div>
     <select class="airport-selector" id="airportSelector" onchange="switchAirport(this.value)">
-      <option value="all">🌍 All Airports (National)</option>
-      <option value="LIS">✈ LIS — Lisboa (Humberto Delgado)</option>
-      <option value="OPO">✈ OPO — Porto (Francisco Sá Carneiro)</option>
-      <option value="FAO">✈ FAO — Faro (International)</option>
-      <option value="FNC">✈ FNC — Funchal (Cristiano Ronaldo)</option>
-      <option value="PDL">✈ PDL — Ponta Delgada (João Paulo II)</option>
+      <option value="">🌍 All Airports (National)</option>
+      <option value="LIS">✈ LIS — Lisboa</option>
+      <option value="OPO">✈ OPO — Porto</option>
+      <option value="FAO">✈ FAO — Faro</option>
+      <option value="FNC">✈ FNC — Funchal</option>
+      <option value="PDL">✈ PDL — Ponta Delgada</option>
     </select>
   </div>
   <nav class="sidebar-nav">
     <div class="nav-section-label">Overview</div>
     <div class="nav-item active" onclick="showPage('dashboard',this)"><i class="fas fa-gauge-high"></i> Dashboard</div>
     <div class="nav-item" onclick="showPage('airports',this)"><i class="fas fa-plane"></i> Airport Overview <span class="nav-badge">5</span></div>
-    <div class="nav-item" onclick="showPage('incidents',this)"><i class="fas fa-triangle-exclamation"></i> Incidents <span class="nav-badge" id="badgeIncidents">—</span></div>
+    <div class="nav-item" onclick="showPage('incidents',this)"><i class="fas fa-triangle-exclamation"></i> Incidents <span class="nav-badge" id="badgeInc">—</span></div>
     <div class="nav-item" onclick="showPage('nearmiss',this)"><i class="fas fa-eye"></i> Near Misses</div>
     <div class="nav-item" onclick="showPage('allrecords',this)"><i class="fas fa-table"></i> All Records</div>
     <div class="nav-section-label">Analytics</div>
@@ -416,24 +290,18 @@
     <div class="nav-item" onclick="showPage('heatmap',this)"><i class="fas fa-fire"></i> Risk Heatmap</div>
     <div class="nav-item" onclick="showPage('performance',this)"><i class="fas fa-chart-bar"></i> Performance KPIs</div>
     <div class="nav-section-label">Management</div>
-    <div class="nav-item" onclick="showPage('settings',this)"><i class="fas fa-gear"></i> Settings & Data Sources</div>
+    <div class="nav-item" onclick="showPage('settings',this)"><i class="fas fa-gear"></i> Settings</div>
   </nav>
   <div class="sidebar-footer">
     <div class="user-info">
       <div class="user-avatar">GL</div>
-      <div class="user-details">
-        <p>Groundlink HSE</p>
-        <span id="recordCountLabel">Not connected</span>
-      </div>
+      <div class="user-details"><p>Groundlink HSE</p><span id="recordCountLabel">Not connected</span></div>
     </div>
-    <div class="conn-pill" id="connPill">
-      <div class="conn-dot" id="connDot"></div>
-      <span id="connPillLabel">Disconnected</span>
-    </div>
+    <div class="conn-pill"><div class="conn-dot" id="connDot"></div><span id="connPillTxt">Disconnected</span></div>
   </div>
 </aside>
 
-<!-- ═══════════════ MAIN ═══════════════ -->
+<!-- ════════════════ MAIN ════════════════ -->
 <div class="main">
   <header class="topbar">
     <div class="topbar-left">
@@ -441,967 +309,766 @@
       <p id="pageSubtitle">Groundlink HSE — National Airport Operations Safety Portal</p>
     </div>
     <div class="topbar-right">
-      <div class="status-row">
-        <div class="live-dot offline" id="liveDot"></div>
-        <span class="live-label offline" id="liveLabel">OFFLINE</span>
-      </div>
-      <div class="date-badge"><i class="far fa-calendar-alt" style="margin-right:5px"></i><span id="currentDate"></span></div>
-      <button class="topbar-btn" title="Notifications"><i class="fas fa-bell"></i><div class="notif-dot"></div></button>
-      <button class="topbar-btn" title="Reconnect / Settings" onclick="showPage('settings',null)"><i class="fas fa-gear"></i></button>
-      <button class="refresh-btn" onclick="refreshData()" id="refreshBtn"><i class="fas fa-rotate-right" id="refreshIcon"></i>&nbsp;Refresh</button>
+      <div class="status-row"><div class="live-dot" id="liveDot"></div><span class="live-label" id="liveLabel">OFFLINE</span></div>
+      <div class="date-badge"><i class="far fa-calendar-alt" style="margin-right:4px"></i><span id="currentDate"></span></div>
+      <button class="topbar-btn"><i class="fas fa-bell"></i><div class="notif-dot"></div></button>
+      <button class="topbar-btn" onclick="showPage('settings',null)"><i class="fas fa-gear"></i></button>
+      <button class="refresh-btn" onclick="refreshData()"><i class="fas fa-rotate-right" id="refreshIcon"></i>&nbsp;Refresh</button>
     </div>
   </header>
   <div class="pt-stripe"></div>
 
   <div class="content">
 
-    <!-- ════ DASHBOARD ════ -->
+    <!-- ══ DASHBOARD ══ -->
     <div class="page-section active" id="page-dashboard">
       <div class="filter-bar">
         <label>Period:</label>
-        <select class="filter-select" id="filterPeriod" onchange="applyFilters()">
-          <option value="7">Last 7 Days</option>
-          <option value="30" selected>Last 30 Days</option>
-          <option value="90">Last 90 Days</option>
-          <option value="365">Year to Date</option>
-          <option value="9999">All Time</option>
+        <select class="filter-select" id="fPeriod" onchange="applyFilters()">
+          <option value="7">Last 7 Days</option><option value="30" selected>Last 30 Days</option>
+          <option value="90">Last 90 Days</option><option value="365">Year to Date</option><option value="9999">All Time</option>
         </select>
         <div class="filter-divider"></div>
         <label>Severity:</label>
-        <select class="filter-select" id="filterSeverity" onchange="applyFilters()">
-          <option value="">All Severities</option>
-          <option>Critical</option><option>High</option><option>Medium</option><option>Low</option>
+        <select class="filter-select" id="fSeverity" onchange="applyFilters()">
+          <option value="">All</option><option>Critical</option><option>High</option><option>Medium</option><option>Low</option>
         </select>
         <div class="filter-divider"></div>
         <label>Airport:</label>
-        <select class="filter-select" id="filterAirport" onchange="applyFilters()">
+        <select class="filter-select" id="fAirport" onchange="applyFilters()">
           <option value="">All Airports</option>
-          <option value="LIS">LIS — Lisboa</option>
-          <option value="OPO">OPO — Porto</option>
-          <option value="FAO">FAO — Faro</option>
-          <option value="FNC">FNC — Funchal</option>
-          <option value="PDL">PDL — Ponta Delgada</option>
+          <option value="LIS">LIS</option><option value="OPO">OPO</option>
+          <option value="FAO">FAO</option><option value="FNC">FNC</option><option value="PDL">PDL</option>
         </select>
         <div class="filter-divider"></div>
-        <div class="search-wrap">
-          <i class="fas fa-magnifying-glass"></i>
-          <input type="text" id="searchInput" placeholder="Search reports, locations, dates…" oninput="applyFilters()"/>
-        </div>
+        <div class="search-wrap"><i class="fas fa-search"></i><input type="text" id="fSearch" placeholder="Search records…" oninput="applyFilters()"/></div>
       </div>
 
-      <!-- KPIs -->
       <div class="kpi-grid">
-        <div class="kpi-card green"><div class="kpi-top"><div class="kpi-icon green"><i class="fas fa-clipboard-list"></i></div><div class="kpi-trend flat" id="kpiTotalTrend"><i class="fas fa-minus"></i> —</div></div><div class="kpi-value" id="kpiTotal"><div class="kpi-skeleton" style="width:80px;height:34px"></div></div><div class="kpi-label">Total Reports</div><div class="kpi-sub" id="kpiTotalSub">Connecting to Smartsheet…</div></div>
-        <div class="kpi-card red"><div class="kpi-top"><div class="kpi-icon red"><i class="fas fa-circle-xmark"></i></div><div class="kpi-trend flat" id="kpiIncTrend"><i class="fas fa-minus"></i> —</div></div><div class="kpi-value" id="kpiIncidents"><div class="kpi-skeleton" style="width:60px;height:34px"></div></div><div class="kpi-label">Incidents (MTD)</div><div class="kpi-sub" id="kpiIncidentsSub">Loading…</div></div>
-        <div class="kpi-card yellow"><div class="kpi-top"><div class="kpi-icon yellow"><i class="fas fa-eye"></i></div></div><div class="kpi-value" id="kpiNearMiss"><div class="kpi-skeleton" style="width:60px;height:34px"></div></div><div class="kpi-label">Near Misses</div><div class="kpi-sub" id="kpiNearMissSub">Loading…</div></div>
-        <div class="kpi-card blue"><div class="kpi-top"><div class="kpi-icon blue"><i class="fas fa-check-circle"></i></div></div><div class="kpi-value" id="kpiClosed"><div class="kpi-skeleton" style="width:70px;height:34px"></div></div><div class="kpi-label">Resolved</div><div class="kpi-sub" id="kpiClosedSub">Loading…</div></div>
-        <div class="kpi-card purple"><div class="kpi-top"><div class="kpi-icon purple"><i class="fas fa-skull-crossbones"></i></div></div><div class="kpi-value" id="kpiCritical"><div class="kpi-skeleton" style="width:50px;height:34px"></div></div><div class="kpi-label">Critical Severity</div><div class="kpi-sub" id="kpiCriticalSub">Loading…</div></div>
-        <div class="kpi-card teal"><div class="kpi-top"><div class="kpi-icon teal"><i class="fas fa-tasks"></i></div></div><div class="kpi-value" id="kpiOpen"><div class="kpi-skeleton" style="width:60px;height:34px"></div></div><div class="kpi-label">Open Actions</div><div class="kpi-sub" id="kpiOpenSub">Loading…</div></div>
+        <div class="kpi-card c-green"><div class="kpi-top"><div class="kpi-icon c-green"><i class="fas fa-clipboard-list"></i></div></div><div class="kpi-value" id="kTotal"><div class="kpi-skeleton"></div></div><div class="kpi-label">Total Reports</div><div class="kpi-sub" id="kTotalSub">Connecting…</div></div>
+        <div class="kpi-card c-red"><div class="kpi-top"><div class="kpi-icon c-red"><i class="fas fa-circle-xmark"></i></div></div><div class="kpi-value" id="kInc"><div class="kpi-skeleton"></div></div><div class="kpi-label">Incidents (MTD)</div><div class="kpi-sub" id="kIncSub">Loading…</div></div>
+        <div class="kpi-card c-yellow"><div class="kpi-top"><div class="kpi-icon c-yellow"><i class="fas fa-eye"></i></div></div><div class="kpi-value" id="kNM"><div class="kpi-skeleton"></div></div><div class="kpi-label">Near Misses</div><div class="kpi-sub" id="kNMSub">Loading…</div></div>
+        <div class="kpi-card c-blue"><div class="kpi-top"><div class="kpi-icon c-blue"><i class="fas fa-check-circle"></i></div></div><div class="kpi-value" id="kClosed"><div class="kpi-skeleton"></div></div><div class="kpi-label">Resolved</div><div class="kpi-sub" id="kClosedSub">Loading…</div></div>
+        <div class="kpi-card c-purple"><div class="kpi-top"><div class="kpi-icon c-purple"><i class="fas fa-skull-crossbones"></i></div></div><div class="kpi-value" id="kCrit"><div class="kpi-skeleton"></div></div><div class="kpi-label">Critical Severity</div><div class="kpi-sub" id="kCritSub">Loading…</div></div>
+        <div class="kpi-card c-teal"><div class="kpi-top"><div class="kpi-icon c-teal"><i class="fas fa-tasks"></i></div></div><div class="kpi-value" id="kOpen"><div class="kpi-skeleton"></div></div><div class="kpi-label">Open Actions</div><div class="kpi-sub" id="kOpenSub">Loading…</div></div>
       </div>
 
-      <!-- Charts Row 1 -->
       <div class="charts-row">
         <div class="chart-card">
-          <div class="card-header"><div><h3>Monthly Incident Trend</h3><p>All safety reports over time</p></div></div>
-          <div class="section-loader" id="loaderTrend"><div class="mini-spin"></div> Loading chart data…</div>
-          <canvas id="trendChart" height="110" style="display:none"></canvas>
-          <div class="chart-placeholder" id="phTrend"><i class="fas fa-chart-line"></i><p>Awaiting data connection</p></div>
+          <div class="card-header"><div><h3>Monthly Trend</h3><p>Safety reports over time</p></div></div>
+          <div class="sec-loader on" id="ldTrend"><div class="ms"></div>Building chart…</div>
+          <canvas id="cTrend" height="110" style="display:none"></canvas>
+          <div class="chart-ph" id="phTrend" style="display:none"><i class="fas fa-chart-line"></i><p>No date column detected</p></div>
         </div>
         <div class="chart-card">
-          <div class="card-header"><div><h3>Report Type Breakdown</h3><p>Distribution by category</p></div></div>
-          <div class="section-loader" id="loaderCat"><div class="mini-spin"></div> Loading…</div>
-          <canvas id="categoryChart" height="200" style="display:none"></canvas>
-          <div class="chart-placeholder" id="phCat"><i class="fas fa-chart-pie"></i><p>Awaiting data connection</p></div>
+          <div class="card-header"><div><h3>By Type / Category</h3><p>Report type distribution</p></div></div>
+          <div class="sec-loader on" id="ldCat"><div class="ms"></div>Building chart…</div>
+          <canvas id="cCat" height="200" style="display:none"></canvas>
+          <div class="chart-ph" id="phCat" style="display:none"><i class="fas fa-chart-pie"></i><p>No category column detected</p></div>
         </div>
       </div>
 
-      <!-- Charts Row 2 -->
       <div class="charts-row2">
         <div class="chart-card">
           <div class="card-header"><div><h3>By Severity</h3><p>Current period</p></div></div>
-          <div class="section-loader" id="loaderSev"><div class="mini-spin"></div> Loading…</div>
-          <canvas id="severityChart" height="175" style="display:none"></canvas>
-          <div class="chart-placeholder" id="phSev"><i class="fas fa-chart-bar"></i><p>Awaiting data</p></div>
+          <div class="sec-loader on" id="ldSev"><div class="ms"></div>Loading…</div>
+          <canvas id="cSev" height="170" style="display:none"></canvas>
+          <div class="chart-ph" id="phSev" style="display:none"><i class="fas fa-chart-bar"></i><p>No severity column</p></div>
         </div>
         <div class="chart-card">
           <div class="card-header"><div><h3>By Status</h3><p>Open vs closed</p></div></div>
-          <div class="section-loader" id="loaderStat"><div class="mini-spin"></div> Loading…</div>
-          <canvas id="statusChart" height="175" style="display:none"></canvas>
-          <div class="chart-placeholder" id="phStat"><i class="fas fa-chart-pie"></i><p>Awaiting data</p></div>
+          <div class="sec-loader on" id="ldStat"><div class="ms"></div>Loading…</div>
+          <canvas id="cStat" height="170" style="display:none"></canvas>
+          <div class="chart-ph" id="phStat" style="display:none"><i class="fas fa-chart-pie"></i><p>No status column</p></div>
         </div>
         <div class="chart-card">
-          <div class="card-header"><div><h3>By Airport</h3><p>Incidents per location</p></div></div>
-          <div class="section-loader" id="loaderLoc"><div class="mini-spin"></div> Loading…</div>
-          <canvas id="locationChart" height="175" style="display:none"></canvas>
-          <div class="chart-placeholder" id="phLoc"><i class="fas fa-plane"></i><p>Awaiting data</p></div>
+          <div class="card-header"><div><h3>By Airport / Location</h3><p>Incidents per site</p></div></div>
+          <div class="sec-loader on" id="ldLoc"><div class="ms"></div>Loading…</div>
+          <canvas id="cLoc" height="170" style="display:none"></canvas>
+          <div class="chart-ph" id="phLoc" style="display:none"><i class="fas fa-plane"></i><p>No location column</p></div>
         </div>
       </div>
 
-      <!-- Table -->
       <div class="table-card">
         <div class="card-header">
-          <div><h3>Recent Safety Reports</h3><p id="tableSubtitle">Loading from Smartsheet…</p></div>
-          <div class="table-actions">
-            <button class="tbl-btn" onclick="exportCSV()"><i class="fas fa-download"></i> Export CSV</button>
-          </div>
+          <div><h3>Recent Safety Reports</h3><p id="tblSub">Loading from Smartsheet…</p></div>
+          <div class="table-actions"><button class="tbl-btn" onclick="exportCSV()"><i class="fas fa-download"></i> Export CSV</button></div>
         </div>
-        <div class="section-loader active" id="loaderTable"><div class="mini-spin"></div> Fetching records from Smartsheet…</div>
-        <div style="overflow-x:auto">
-          <table id="mainTable" style="display:none">
-            <thead id="mainTableHead"></thead>
-            <tbody id="mainTableBody"></tbody>
-          </table>
-        </div>
+        <div class="sec-loader on" id="ldTable"><div class="ms"></div>Fetching records from Smartsheet…</div>
+        <div style="overflow-x:auto"><table id="mainTbl" style="display:none"><thead id="mainThead"></thead><tbody id="mainTbody"></tbody></table></div>
       </div>
 
-      <!-- Bottom lists -->
       <div class="bottom-row">
-        <div class="chart-card">
-          <div class="card-header"><div><h3>Top Risk Locations</h3><p>Highest frequency sites</p></div></div>
-          <div class="section-loader active" id="loaderLocs"><div class="mini-spin"></div> Loading…</div>
-          <ul class="info-list" id="topLocations" style="display:none"></ul>
-        </div>
-        <div class="chart-card">
-          <div class="card-header"><div><h3>Recent Activity</h3><p>Latest 5 records logged</p></div></div>
-          <div class="section-loader active" id="loaderRecent"><div class="mini-spin"></div> Loading…</div>
-          <ul class="info-list" id="recentActivity" style="display:none"></ul>
-        </div>
+        <div class="chart-card"><div class="card-header"><div><h3>Top Risk Locations</h3><p>Highest frequency</p></div></div><div class="sec-loader on" id="ldTopL"><div class="ms"></div>Loading…</div><ul class="info-list" id="topLocList" style="display:none"></ul></div>
+        <div class="chart-card"><div class="card-header"><div><h3>Recent Activity</h3><p>Latest 5 records logged</p></div></div><div class="sec-loader on" id="ldRecent"><div class="ms"></div>Loading…</div><ul class="info-list" id="recentList" style="display:none"></ul></div>
       </div>
     </div>
 
-    <!-- ════ AIRPORT OVERVIEW ════ -->
+    <!-- ══ AIRPORTS ══ -->
     <div class="page-section" id="page-airports">
-      <div class="airport-grid" id="airportCards"></div>
+      <div class="airport-grid" id="airportGrid"></div>
       <div class="charts-row3">
-        <div class="chart-card">
-          <div class="card-header"><div><h3>Incidents by Airport</h3><p>Comparative analysis</p></div></div>
-          <canvas id="apCompareChart" height="180"></canvas>
-        </div>
-        <div class="chart-card">
-          <div class="card-header"><div><h3>Airport Risk Profile</h3><p>Severity distribution per site</p></div></div>
-          <canvas id="apRadarChart" height="180"></canvas>
-        </div>
+        <div class="chart-card"><div class="card-header"><div><h3>Reports by Airport</h3><p>Comparative volume</p></div></div><canvas id="cApCompare" height="200"></canvas></div>
+        <div class="chart-card"><div class="card-header"><div><h3>Airport Risk Profile</h3><p>Radar distribution</p></div></div><canvas id="cApRadar" height="200"></canvas></div>
       </div>
     </div>
 
-    <!-- ════ INCIDENTS ════ -->
+    <!-- ══ INCIDENTS ══ -->
     <div class="page-section" id="page-incidents">
       <div class="table-card">
-        <div class="card-header"><div><h3><i class="fas fa-triangle-exclamation" style="color:var(--accent);margin-right:8px"></i>Incident Register</h3><p>All incident records</p></div></div>
-        <div class="section-loader active" id="loaderInc"><div class="mini-spin"></div> Loading incidents…</div>
-        <div style="overflow-x:auto"><table style="display:none" id="incTable"><thead id="incTableHead"></thead><tbody id="incTableBody"></tbody></table></div>
+        <div class="card-header"><div><h3><i class="fas fa-triangle-exclamation" style="color:var(--accent);margin-right:7px"></i>Incident Register</h3><p>All incident records</p></div></div>
+        <div class="sec-loader on" id="ldInc"><div class="ms"></div>Loading incidents…</div>
+        <div style="overflow-x:auto"><table id="incTbl" style="display:none"><thead id="incThead"></thead><tbody id="incTbody"></tbody></table></div>
       </div>
     </div>
 
-    <!-- ════ NEAR MISS ════ -->
+    <!-- ══ NEAR MISS ══ -->
     <div class="page-section" id="page-nearmiss">
       <div class="table-card">
-        <div class="card-header"><div><h3><i class="fas fa-eye" style="color:var(--warning);margin-right:8px"></i>Near Miss Register</h3><p>All near-miss records</p></div></div>
-        <div class="section-loader active" id="loaderNM"><div class="mini-spin"></div> Loading near misses…</div>
-        <div style="overflow-x:auto"><table style="display:none" id="nmTable"><thead id="nmTableHead"></thead><tbody id="nmTableBody"></tbody></table></div>
+        <div class="card-header"><div><h3><i class="fas fa-eye" style="color:var(--warning);margin-right:7px"></i>Near Miss Register</h3><p>All near-miss records</p></div></div>
+        <div class="sec-loader on" id="ldNM"><div class="ms"></div>Loading near misses…</div>
+        <div style="overflow-x:auto"><table id="nmTbl" style="display:none"><thead id="nmThead"></thead><tbody id="nmTbody"></tbody></table></div>
       </div>
     </div>
 
-    <!-- ════ ALL RECORDS ════ -->
+    <!-- ══ ALL RECORDS ══ -->
     <div class="page-section" id="page-allrecords">
       <div class="table-card">
         <div class="card-header">
-          <div><h3><i class="fas fa-table" style="color:var(--primary);margin-right:8px"></i>All Records</h3><p id="allRecordsCount">Loading…</p></div>
+          <div><h3><i class="fas fa-table" style="color:var(--primary);margin-right:7px"></i>All Records</h3><p id="allRecSub">Loading…</p></div>
           <div class="table-actions"><button class="tbl-btn primary" onclick="exportCSV()"><i class="fas fa-download"></i> Export CSV</button></div>
         </div>
-        <div class="section-loader active" id="loaderAll"><div class="mini-spin"></div> Loading all records…</div>
-        <div style="overflow-x:auto"><table style="display:none" id="allTable"><thead id="allTableHead"></thead><tbody id="allTableBody"></tbody></table></div>
+        <div class="sec-loader on" id="ldAll"><div class="ms"></div>Loading all records…</div>
+        <div style="overflow-x:auto"><table id="allTbl" style="display:none"><thead id="allThead"></thead><tbody id="allTbody"></tbody></table></div>
       </div>
     </div>
 
-    <!-- ════ TRENDS ════ -->
+    <!-- ══ TRENDS ══ -->
     <div class="page-section" id="page-trends">
-      <div class="charts-row" style="margin-bottom:20px">
-        <div class="chart-card">
-          <div class="card-header"><div><h3>24-Month Trend</h3><p>Long-range incident history</p></div></div>
-          <div class="section-loader active" id="loaderLT"><div class="mini-spin"></div> Building chart…</div>
-          <canvas id="longTrendChart" height="110" style="display:none"></canvas>
-        </div>
-        <div class="chart-card">
-          <div class="card-header"><div><h3>Severity Over Time</h3><p>Critical & high trend</p></div></div>
-          <div class="section-loader active" id="loaderSevT"><div class="mini-spin"></div> Building chart…</div>
-          <canvas id="severityTrendChart" height="200" style="display:none"></canvas>
-        </div>
+      <div class="charts-row" style="margin-bottom:18px">
+        <div class="chart-card"><div class="card-header"><div><h3>Monthly Trend (All Time)</h3><p>Full history</p></div></div><div class="sec-loader on" id="ldLT"><div class="ms"></div>Building…</div><canvas id="cLongTrend" height="110" style="display:none"></canvas></div>
+        <div class="chart-card"><div class="card-header"><div><h3>Severity Over Time</h3><p>Critical &amp; high trend</p></div></div><div class="sec-loader on" id="ldSevT"><div class="ms"></div>Building…</div><canvas id="cSevTrend" height="200" style="display:none"></canvas></div>
       </div>
       <div class="charts-row2">
-        <div class="chart-card">
-          <div class="card-header"><div><h3>Day of Week</h3><p>Incidents by weekday</p></div></div>
-          <div class="section-loader active" id="loaderDOW"><div class="mini-spin"></div> Building…</div>
-          <canvas id="dowChart" height="175" style="display:none"></canvas>
-        </div>
-        <div class="chart-card">
-          <div class="card-header"><div><h3>Monthly Distribution</h3><p>Calendar month frequency</p></div></div>
-          <div class="section-loader active" id="loaderMD"><div class="mini-spin"></div> Building…</div>
-          <canvas id="monthlyDistChart" height="175" style="display:none"></canvas>
-        </div>
-        <div class="chart-card">
-          <div class="card-header"><div><h3>Type Stack</h3><p>Report type by month</p></div></div>
-          <div class="section-loader active" id="loaderTS"><div class="mini-spin"></div> Building…</div>
-          <canvas id="typeStackChart" height="175" style="display:none"></canvas>
-        </div>
+        <div class="chart-card"><div class="card-header"><div><h3>Day of Week</h3><p>Reports by weekday</p></div></div><div class="sec-loader on" id="ldDOW"><div class="ms"></div>Building…</div><canvas id="cDOW" height="170" style="display:none"></canvas></div>
+        <div class="chart-card"><div class="card-header"><div><h3>Calendar Month</h3><p>Seasonal distribution</p></div></div><div class="sec-loader on" id="ldMD"><div class="ms"></div>Building…</div><canvas id="cMonthDist" height="170" style="display:none"></canvas></div>
+        <div class="chart-card"><div class="card-header"><div><h3>Type by Month</h3><p>Stacked breakdown</p></div></div><div class="sec-loader on" id="ldTS"><div class="ms"></div>Building…</div><canvas id="cTypeStack" height="170" style="display:none"></canvas></div>
       </div>
     </div>
 
-    <!-- ════ HEATMAP ════ -->
+    <!-- ══ HEATMAP ══ -->
     <div class="page-section" id="page-heatmap">
-      <div class="chart-card" style="margin-bottom:22px">
-        <div class="card-header"><div><h3><i class="fas fa-fire" style="color:var(--accent);margin-right:8px"></i>Risk Heatmap</h3><p>Likelihood × Consequence — incident frequency per zone</p></div></div>
-        <div style="overflow-x:auto"><div style="min-width:500px"><div class="heatmap-grid" id="heatmapGrid"></div></div></div>
-        <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
-          <span style="font-size:11.5px;font-weight:700;color:var(--text-muted)">Risk Level:</span>
-          <span style="font-size:11px;background:#f1f5f9;padding:3px 10px;border-radius:20px;color:var(--text-muted)">● Negligible</span>
-          <span style="font-size:11px;background:#fef9c3;padding:3px 10px;border-radius:20px;color:#92400e">● Low</span>
-          <span style="font-size:11px;background:#fed7aa;padding:3px 10px;border-radius:20px;color:#9a3412">● Medium</span>
-          <span style="font-size:11px;background:#fca5a5;padding:3px 10px;border-radius:20px;color:#7f1d1d">● High</span>
-          <span style="font-size:11px;background:#dc2626;padding:3px 10px;border-radius:20px;color:#fff">● Critical</span>
+      <div class="chart-card" style="margin-bottom:20px">
+        <div class="card-header"><div><h3><i class="fas fa-fire" style="color:var(--accent);margin-right:7px"></i>Risk Heatmap</h3><p>Likelihood × Consequence — incident frequency per zone</p></div></div>
+        <div style="overflow-x:auto"><div style="min-width:480px"><div class="heatmap-grid" id="hmGrid"></div></div></div>
+        <div style="margin-top:16px;display:flex;gap:9px;flex-wrap:wrap;align-items:center">
+          <span style="font-size:11px;font-weight:700;color:var(--text-muted)">Risk:</span>
+          <span style="font-size:10.5px;background:#f1f5f9;padding:2px 9px;border-radius:20px;color:var(--text-muted)">● Negligible</span>
+          <span style="font-size:10.5px;background:#fef9c3;padding:2px 9px;border-radius:20px;color:#92400e">● Low</span>
+          <span style="font-size:10.5px;background:#fed7aa;padding:2px 9px;border-radius:20px;color:#9a3412">● Medium</span>
+          <span style="font-size:10.5px;background:#fca5a5;padding:2px 9px;border-radius:20px;color:#7f1d1d">● High</span>
+          <span style="font-size:10.5px;background:#dc2626;padding:2px 9px;border-radius:20px;color:#fff">● Critical</span>
         </div>
       </div>
     </div>
 
-    <!-- ════ PERFORMANCE ════ -->
+    <!-- ══ PERFORMANCE ══ -->
     <div class="page-section" id="page-performance">
       <div class="kpi-grid">
-        <div class="kpi-card green"><div class="kpi-top"><div class="kpi-icon green"><i class="fas fa-shield-check"></i></div></div><div class="kpi-value" id="perfClosed">—</div><div class="kpi-label">Resolution Rate</div><div class="kpi-sub">% records closed</div></div>
-        <div class="kpi-card red"><div class="kpi-top"><div class="kpi-icon red"><i class="fas fa-circle-xmark"></i></div></div><div class="kpi-value" id="perfOpen">—</div><div class="kpi-label">Open Items</div><div class="kpi-sub">Requiring action</div></div>
-        <div class="kpi-card yellow"><div class="kpi-top"><div class="kpi-icon yellow"><i class="fas fa-clock"></i></div></div><div class="kpi-value" id="perfAvgMonth">—</div><div class="kpi-label">Avg Reports/Month</div><div class="kpi-sub">Rolling average</div></div>
-        <div class="kpi-card blue"><div class="kpi-top"><div class="kpi-icon blue"><i class="fas fa-calendar-check"></i></div></div><div class="kpi-value" id="perfThisMonth">—</div><div class="kpi-label">This Month (MTD)</div><div class="kpi-sub">Reports logged</div></div>
+        <div class="kpi-card c-green"><div class="kpi-top"><div class="kpi-icon c-green"><i class="fas fa-shield-check"></i></div></div><div class="kpi-value" id="pClosed">—</div><div class="kpi-label">Resolution Rate</div><div class="kpi-sub">% records closed</div></div>
+        <div class="kpi-card c-red"><div class="kpi-top"><div class="kpi-icon c-red"><i class="fas fa-circle-xmark"></i></div></div><div class="kpi-value" id="pOpen">—</div><div class="kpi-label">Open Items</div><div class="kpi-sub">Requiring action</div></div>
+        <div class="kpi-card c-yellow"><div class="kpi-top"><div class="kpi-icon c-yellow"><i class="fas fa-clock"></i></div></div><div class="kpi-value" id="pAvg">—</div><div class="kpi-label">Avg / Month</div><div class="kpi-sub">Rolling average</div></div>
+        <div class="kpi-card c-blue"><div class="kpi-top"><div class="kpi-icon c-blue"><i class="fas fa-calendar-check"></i></div></div><div class="kpi-value" id="pMTD">—</div><div class="kpi-label">This Month (MTD)</div><div class="kpi-sub">Reports logged</div></div>
       </div>
       <div class="charts-row3" style="margin-top:18px">
-        <div class="chart-card">
-          <div class="card-header"><div><h3>Status Trend</h3><p>Open vs closed monthly</p></div></div>
-          <canvas id="statusTrendChart" height="175"></canvas>
-        </div>
-        <div class="chart-card">
-          <div class="card-header"><div><h3>KPI Radar</h3><p>Safety profile distribution</p></div></div>
-          <canvas id="kpiRadar" height="175"></canvas>
-        </div>
+        <div class="chart-card"><div class="card-header"><div><h3>Status Trend</h3><p>Open vs closed monthly</p></div></div><canvas id="cStatTrend" height="200"></canvas></div>
+        <div class="chart-card"><div class="card-header"><div><h3>Safety Profile</h3><p>Severity radar</p></div></div><canvas id="cRadar" height="200"></canvas></div>
       </div>
     </div>
 
-    <!-- ════ SETTINGS ════ -->
+    <!-- ══ SETTINGS ══ -->
     <div class="page-section" id="page-settings">
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:900px">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:860px">
         <div class="chart-card">
-          <div class="card-header"><div><h3><i class="fas fa-plug" style="color:var(--primary);margin-right:8px"></i>Data Connection</h3><p>Manage Smartsheet sources</p></div></div>
-          <div class="setup-field" style="margin-bottom:14px">
-            <label style="font-size:11px;font-weight:700;color:var(--text-muted);display:block;margin-bottom:6px;text-transform:uppercase">API Token</label>
-            <input type="password" id="settingsToken" class="filter-select" style="width:100%;padding:10px 12px" placeholder="New token…"/>
+          <div class="card-header"><div><h3><i class="fas fa-plug" style="color:var(--primary);margin-right:7px"></i>Data Connection</h3><p>Main Smartsheet source</p></div></div>
+          <div style="margin-bottom:13px">
+            <label style="font-size:10.5px;font-weight:700;color:var(--text-muted);display:block;margin-bottom:5px;text-transform:uppercase">API Token</label>
+            <input type="password" id="stToken" class="filter-select" style="width:100%;padding:9px 11px" placeholder="New token…"/>
           </div>
-          <div class="setup-field" style="margin-bottom:18px">
-            <label style="font-size:11px;font-weight:700;color:var(--text-muted);display:block;margin-bottom:6px;text-transform:uppercase">Sheet ID</label>
-            <input type="text" id="settingsSheetId" class="filter-select" style="width:100%;padding:10px 12px" placeholder="Numeric Sheet ID"/>
+          <div style="margin-bottom:16px">
+            <label style="font-size:10.5px;font-weight:700;color:var(--text-muted);display:block;margin-bottom:5px;text-transform:uppercase">Sheet ID (numeric)</label>
+            <input type="text" id="stSheet" class="filter-select" style="width:100%;padding:9px 11px" placeholder="Sheet ID"/>
           </div>
-          <button class="refresh-btn" onclick="applyNewSettings()"><i class="fas fa-plug"></i> Reconnect</button>
+          <button class="refresh-btn" onclick="reconnectFromSettings()"><i class="fas fa-plug"></i> Reconnect</button>
+          <div id="settingsStatus" style="font-size:12px;color:var(--text-muted);margin-top:12px"></div>
         </div>
         <div class="chart-card">
-          <div class="card-header"><div><h3><i class="fas fa-plane" style="color:var(--primary);margin-right:8px"></i>Airport Data Sources</h3><p>Connect additional airport sheets</p></div></div>
-          <p style="font-size:13px;color:var(--text-muted);line-height:1.7;margin-bottom:14px">Additional Smartsheet data sources per airport can be connected below. Each airport sheet will be automatically merged into the national view.</p>
-          <div id="airportSheets">
-            <div style="font-size:11.5px;color:var(--text-muted);margin-bottom:8px;font-weight:700;text-transform:uppercase;letter-spacing:.5px">Airport Sheet IDs</div>
-            ${['LIS — Lisboa','OPO — Porto','FAO — Faro','FNC — Funchal','PDL — Ponta Delgada'].map((ap,i)=>`
+          <div class="card-header"><div><h3><i class="fas fa-plane" style="color:var(--primary);margin-right:7px"></i>Per-Airport Sheets</h3><p>Add sheet per airport as they go live</p></div></div>
+          <p style="font-size:12.5px;color:var(--text-muted);line-height:1.65;margin-bottom:13px">Each airport sheet will be merged into the national view automatically.</p>
+          <div id="apSheetFields">
+            ${['LIS — Lisboa','OPO — Porto','FAO — Faro','FNC — Funchal','PDL — Ponta Delgada'].map((a,i)=>`
             <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
-              <span style="font-size:12px;font-weight:600;width:100px;color:var(--text)">${ap}</span>
-              <input class="filter-select" style="flex:1;padding:6px 10px;font-size:12px" placeholder="Sheet ID (optional)" id="apSheet${i}"/>
+              <span style="font-size:11.5px;font-weight:700;width:110px;color:var(--text)">${a}</span>
+              <input class="filter-select" style="flex:1;padding:6px 9px;font-size:11.5px" placeholder="Sheet ID" id="apSh${i}" oninput="this.value=this.value.replace(/[^0-9]/g,'')"/>
             </div>`).join('')}
           </div>
-          <button class="refresh-btn" style="margin-top:10px" onclick="toast('Airport sheets will be integrated in the next update.','fas fa-info-circle','info')"><i class="fas fa-plus"></i> Add Airport Sheets</button>
+          <button class="refresh-btn" style="margin-top:10px;font-size:12px" onclick="saveAirportSheets()"><i class="fas fa-save"></i> Save Airport Sources</button>
         </div>
       </div>
-      <div class="chart-card" style="max-width:900px;margin-top:18px">
-        <div class="card-header"><div><h3><i class="fas fa-circle-info" style="color:var(--primary);margin-right:8px"></i>How to Connect</h3></div></div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;font-size:13px;color:var(--text-muted);line-height:1.7">
-          <div><strong style="color:var(--text);display:block;margin-bottom:6px">Getting your API Token</strong>1. Open Smartsheet<br/>2. Click your avatar (top right)<br/>3. Personal Settings → API Access<br/>4. Click <em>Generate new access token</em><br/>5. Copy and paste it above</div>
-          <div><strong style="color:var(--text);display:block;margin-bottom:6px">Getting your Sheet ID</strong>1. Open the sheet in Smartsheet<br/>2. Click <em>File</em> → <em>Properties</em><br/>3. Copy the numeric <strong>Sheet ID</strong><br/>4. Paste it in the Sheet ID field<br/>5. Click Reconnect</div>
+      <div class="chart-card" style="max-width:860px;margin-top:16px">
+        <div class="card-header"><div><h3><i class="fas fa-circle-info" style="color:var(--primary);margin-right:7px"></i>How to Connect</h3></div></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;font-size:12.5px;color:var(--text-muted);line-height:1.75">
+          <div><strong style="color:var(--text);display:block;margin-bottom:5px">Finding your Sheet ID</strong>1. Open the sheet in Smartsheet<br/>2. Click <em>File</em> → <em>Properties</em><br/>3. Copy the long numeric <strong>Sheet ID</strong><br/>4. Paste it in the field above</div>
+          <div><strong style="color:var(--text);display:block;margin-bottom:5px">Creating an API Token</strong>1. Click your avatar (top-right in Smartsheet)<br/>2. Personal Settings → API Access<br/>3. Click <em>Generate new access token</em><br/>4. Copy &amp; paste it above — keep it private</div>
         </div>
       </div>
     </div>
 
-  </div><!-- /content -->
-</div><!-- /main -->
+  </div>
+</div>
 
-<!-- ═══════════════ JAVASCRIPT ═══════════════ -->
+<!-- ════════════════ JS ════════════════ -->
 <script>
-'use strict';
-
 /* ─── STATE ─── */
-let API_TOKEN = '', SHEET_ID = '', COLUMNS = [], FLAT_DATA = [], FILTERED = [];
-let charts = {}, dataLoaded = false;
+let TOKEN='', SHEET_ID='', COLUMNS=[], FLAT=[], FILTERED=[], charts={}, connected=false;
 
-/* ─── CORS PROXY CHAIN ─── */
-const PROXIES = [
-  url => `https://corsproxy.io/?url=${encodeURIComponent(url)}`,
-  url => `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`,
-  url => `https://corsproxy.io/?url=${encodeURIComponent(url)}&t=${Date.now()}`,
+/* ─── PROXY LIST — no size limits, no corsproxy.io ─── */
+const PROXIES=[
+  url=>`https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`,
+  url=>`https://corsproxy.io/?url=${encodeURIComponent(url)}`,         // fallback only
+  url=>`https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(url)}`,
 ];
 
 /* ─── PROGRESS ─── */
-let progressVal = 0;
-function setProgress(pct, msg){
-  progressVal = pct;
-  const fill = document.getElementById('splashProgress');
-  const step = document.getElementById('splashStep');
-  if(fill) fill.style.width = pct + '%';
-  if(step) step.textContent = msg;
+function setProgress(pct,step,pageInfo=''){
+  const f=document.getElementById('splashFill'), p=document.getElementById('splashPct'),
+        s=document.getElementById('splashStep'), pi=document.getElementById('splashPageInfo');
+  if(f) f.style.width=Math.min(pct,100)+'%';
+  if(p) p.textContent=Math.min(Math.round(pct),100)+'%';
+  if(s) s.textContent=step;
+  if(pi) pi.textContent=pageInfo;
 }
-
-/* ─── SPLASH ─── */
-function showSplash(){ document.getElementById('loadingSplash').style.display = 'flex'; }
-function hideSplash(){ document.getElementById('loadingSplash').style.display = 'none'; }
-
-/* ─── SECTION LOADERS ─── */
-function showLoader(id){ const el=document.getElementById('loader'+id); if(el) el.classList.add('active'); }
-function hideLoader(id){ const el=document.getElementById('loader'+id); if(el) el.classList.remove('active'); }
-function showCanvas(id){ const el=document.getElementById(id); if(el){ el.style.display='block'; const ph=document.getElementById('ph'+id.replace('Chart','')); if(ph) ph.style.display='none'; } }
-function showTable(id){ const el=document.getElementById(id); if(el) el.style.display='table'; }
-function showList(id){ const el=document.getElementById(id); if(el) el.style.display='block'; }
+const showSplash=()=>document.getElementById('loadingSplash').style.display='flex';
+const hideSplash=()=>document.getElementById('loadingSplash').style.display='none';
 
 /* ─── TOAST ─── */
-function toast(msg, iconClass='fas fa-circle-check', type='success'){
-  const el = document.getElementById('toast');
-  document.getElementById('toastMsg').textContent = msg;
-  document.getElementById('toastIcon').className = 'toast-icon ' + iconClass;
-  el.style.background = type==='error' ? '#dc2626' : type==='warn' ? '#d97706' : 'var(--primary-dark)';
-  el.style.display = 'flex';
-  el.style.animation = 'toastIn .3s ease';
-  clearTimeout(el._t);
-  el._t = setTimeout(() => el.style.display = 'none', 4000);
+function toast(msg,icon='fas fa-circle-check',type='ok'){
+  const el=document.getElementById('toast');
+  document.getElementById('toastMsg').textContent=msg;
+  document.getElementById('toastIcon').className=icon;
+  el.style.background=type==='err'?'#dc2626':type==='warn'?'#d97706':'var(--primary-dark)';
+  el.style.display='flex'; el.style.animation='toastIn .3s ease';
+  clearTimeout(el._t); el._t=setTimeout(()=>el.style.display='none',4200);
 }
 
-/* ─── SETUP ERROR ─── */
+/* ─── SETUP ERR ─── */
 function showErr(msg){
-  const e = document.getElementById('setupError');
-  e.innerHTML = '<i class="fas fa-circle-exclamation" style="margin-right:6px"></i>' + msg;
-  e.style.display = 'block';
+  const e=document.getElementById('setupError');
+  e.innerHTML=`<i class="fas fa-exclamation-circle" style="margin-right:6px"></i>${msg}`;
+  e.style.display='block';
 }
 
-/* ─── SMARTSHEET API FETCH WITH PROXY FALLBACK ─── */
-async function fetchWithProxyChain(token, sheetId){
-  const apiUrl = `https://api.smartsheet.com/2.0/sheets/${sheetId}?pageSize=5000`;
+/* ─────────────────────────────────────────────────────
+   SMARTSHEET API — PAGINATED FETCH
+   Strategy: request columns+metadata first (tiny), then
+   fetch rows in pages of 200 rows each. Each page request
+   is ~50–150KB, well under any proxy limit.
+───────────────────────────────────────────────────── */
+async function smartsheetFetch(path, token){
+  const base=`https://api.smartsheet.com/2.0/${path}`;
   let lastErr;
-  for(let i = 0; i < PROXIES.length; i++){
-    const proxyUrl = PROXIES[i](apiUrl);
-    setProgress(20 + i*20, `Trying connection method ${i+1} of ${PROXIES.length}…`);
-    try {
-      const resp = await fetch(proxyUrl, {
-        headers: {
-          'Authorization': `Bearer ${token}`,
-          'Content-Type':  'application/json',
-        },
-        signal: AbortSignal.timeout(15000),
+  for(let pi=0;pi<PROXIES.length;pi++){
+    const url=PROXIES[pi](base);
+    try{
+      const res=await fetch(url,{
+        headers:{'Authorization':`Bearer ${token}`,'Content-Type':'application/json'},
+        signal:AbortSignal.timeout(20000),
       });
-      if(!resp.ok){
-        const errBody = await resp.text();
-        const parsed  = JSON.parse(errBody);
-        if(parsed.errorCode === 1004) throw new Error('Invalid API token or insufficient permissions. Please check your token.');
-        if(parsed.errorCode === 1006) throw new Error('Sheet not found. Please verify your Sheet ID.');
-        throw new Error(`API error ${resp.status}: ${parsed.message || errBody}`);
-      }
-      const data = await resp.json();
-      if(data.errorCode) throw new Error(`Smartsheet error ${data.errorCode}: ${data.message}`);
+      const txt=await res.text();
+      let data;
+      try{ data=JSON.parse(txt); }catch(e){ throw new Error('Non-JSON response from proxy. Try again.'); }
+      if(data.errorCode===1004) throw new Error('Invalid or expired API token. Please generate a fresh token in Smartsheet → Personal Settings → API Access, then reconnect.');
+      if(data.errorCode===1006) throw new Error('Sheet not found. Please check the numeric Sheet ID in File → Properties.');
+      if(data.errorCode) throw new Error(`Smartsheet API error ${data.errorCode}: ${data.message}`);
+      if(!res.ok && !data.columns) throw new Error(`HTTP ${res.status}`);
       return data;
-    } catch(e){
-      lastErr = e;
-      if(e.message.includes('Invalid API') || e.message.includes('Sheet not found') || e.message.includes('Smartsheet error')){
-        throw e; // Don't retry on auth/config errors
-      }
-      setProgress(20 + i*20 + 10, `Method ${i+1} failed, trying next…`);
-      await new Promise(r => setTimeout(r, 600));
+    }catch(e){
+      lastErr=e;
+      // Auth / config errors — no point retrying other proxies
+      if(e.message.includes('Invalid or expired')||e.message.includes('Sheet not found')||e.message.includes('Smartsheet API error')) throw e;
     }
   }
-  // All proxies failed — provide helpful message
   throw new Error(
-    `Connection failed after trying ${PROXIES.length} methods. ` +
-    `Possible causes: (1) Invalid token — generate a fresh one in Smartsheet → Personal Settings → API Access; ` +
-    `(2) Wrong Sheet ID — open your sheet → File → Properties to find the numeric ID; ` +
-    `(3) Network/firewall blocking the proxy — try opening the dashboard on a different network. ` +
-    `Technical details: ${lastErr?.message}`
+    `Could not connect after trying all proxy methods.\n\n`+
+    `Please check:\n`+
+    `① API Token — must be valid and not expired (generate a new one in Smartsheet → Personal Settings → API Access)\n`+
+    `② Sheet ID — must be the long NUMERIC ID from File → Properties (not the URL slug)\n`+
+    `③ Network — if on a corporate network/VPN, try on a mobile hotspot\n\n`+
+    `Technical: ${lastErr?.message}`
   );
+}
+
+/* ─── PAGINATED ROW FETCH ─── */
+async function fetchAllRows(token, sheetId){
+  /* Step 1 — fetch sheet metadata + columns only (exclude rows → tiny response) */
+  setProgress(18,'Fetching sheet structure…');
+  const meta=await smartsheetFetch(`sheets/${sheetId}?exclude=rows`,token);
+  const columns=meta.columns||[];
+  const totalRows=meta.totalRowCount||0;
+  setProgress(28,`Sheet loaded: "${meta.name}" — ${totalRows} rows to fetch…`);
+
+  /* Step 2 — fetch rows in pages of 200 */
+  const PAGE=200;
+  const totalPages=Math.max(1,Math.ceil(totalRows/PAGE));
+  let allRows=[], page=1;
+  while(page<=totalPages){
+    const pct=28 + ((page-1)/totalPages)*60;
+    setProgress(pct,`Fetching rows…`,`Page ${page} of ${totalPages} (${allRows.length}/${totalRows} rows)`);
+    const chunk=await smartsheetFetch(`sheets/${sheetId}?pageSize=${PAGE}&page=${page}&exclude=attachments,discussions`,token);
+    const rows=chunk.rows||[];
+    allRows=allRows.concat(rows);
+    if(rows.length<PAGE) break; // last page
+    page++;
+  }
+  setProgress(90,`Processing ${allRows.length} records…`);
+  return {columns, rows:allRows, name:meta.name};
 }
 
 /* ─── CONNECT ─── */
 async function connectSheet(){
-  const token   = document.getElementById('apiTokenInput').value.trim();
-  const sheetId = document.getElementById('sheetIdInput').value.trim();
-
-  document.getElementById('setupError').style.display = 'none';
-
-  if(!token)  { showErr('Please enter your Smartsheet API token.'); return; }
+  const token=document.getElementById('apiTokenInput').value.trim();
+  const sheetId=document.getElementById('sheetIdInput').value.trim();
+  document.getElementById('setupError').style.display='none';
+  if(!token){ showErr('Please enter your Smartsheet API token.'); return; }
   if(!sheetId){ showErr('Please enter your numeric Sheet ID.'); return; }
-  if(!/^\d+$/.test(sheetId)){ showErr('The Sheet ID must be numeric (e.g. 3932034054809476). Find it in your sheet → File → Properties.'); return; }
+  if(!/^\d{8,}$/.test(sheetId)){ showErr('The Sheet ID must be a long number (e.g. 3932034054809476). Find it in your sheet → File → Properties.'); return; }
 
-  const btn = document.getElementById('connectBtn');
-  btn.disabled = true;
-  btn.innerHTML = '<i class="fas fa-circle-notch spin"></i> Connecting…';
+  const btn=document.getElementById('connectBtn');
+  btn.disabled=true; btn.innerHTML='<i class="fas fa-circle-notch spin-anim"></i> Connecting…';
+  document.getElementById('setupOverlay').style.display='none';
+  showSplash(); setProgress(5,'Establishing connection…');
 
-  document.getElementById('setupOverlay').style.display = 'none';
-  showSplash();
-  setProgress(5, 'Establishing secure connection…');
-  await delay(400);
-  setProgress(15, 'Reaching Smartsheet API…');
-
-  try {
-    const data = await fetchWithProxyChain(token, sheetId);
-    setProgress(70, 'Parsing safety records…');
-    await delay(300);
-    API_TOKEN = token; SHEET_ID = sheetId;
-    sessionStorage.setItem('ss_token', token);
-    sessionStorage.setItem('ss_sheet', sheetId);
-
-    setProgress(85, 'Building charts and KPIs…');
-    await delay(200);
-    processSheetData(data);
-
-    setProgress(100, 'Dashboard ready!');
-    await delay(500);
+  try{
+    const data=await fetchAllRows(token,sheetId);
+    setProgress(95,'Rendering dashboard…'); await delay(200);
+    TOKEN=token; SHEET_ID=sheetId;
+    sessionStorage.setItem('ss_t',token); sessionStorage.setItem('ss_s',sheetId);
+    processData(data);
+    setProgress(100,'Dashboard ready! 🇵🇹'); await delay(600);
     hideSplash();
-    setOnline(data.name || 'Safety Sheet');
-    toast('Connected to Smartsheet: ' + (data.name || 'Sheet'), 'fas fa-circle-check');
-  } catch(e) {
+    setOnline(data.name);
+    toast(`Connected: ${data.name} — ${FLAT.length} records loaded`,'fas fa-circle-check');
+  }catch(e){
     hideSplash();
-    document.getElementById('setupOverlay').style.display = 'flex';
-    btn.disabled = false;
-    btn.innerHTML = '<i class="fas fa-plug"></i> Connect & Load Safety Data';
-    showErr(e.message);
+    document.getElementById('setupOverlay').style.display='flex';
+    btn.disabled=false; btn.innerHTML='<i class="fas fa-plug"></i> Connect &amp; Load Safety Data';
+    showErr(e.message.replace(/\n/g,'<br/>'));
   }
 }
 
-function delay(ms){ return new Promise(r => setTimeout(r, ms)); }
+const delay=ms=>new Promise(r=>setTimeout(r,ms));
 
 /* ─── ONLINE STATE ─── */
-function setOnline(sheetName){
-  dataLoaded = true;
-  document.getElementById('liveDot').className   = 'live-dot';
-  document.getElementById('liveLabel').className = 'live-label';
-  document.getElementById('liveLabel').textContent = 'LIVE';
+function setOnline(name){
+  connected=true;
+  document.getElementById('liveDot').classList.add('online');
+  document.getElementById('liveLabel').classList.add('online');
+  document.getElementById('liveLabel').textContent='LIVE';
   document.getElementById('connDot').classList.add('live');
-  document.getElementById('connPillLabel').textContent = 'Connected';
-  document.getElementById('sheetNameLabel-sidebar') && (document.getElementById('sheetNameLabel-sidebar').textContent = sheetName);
+  document.getElementById('connPillTxt').textContent='Connected';
+  document.getElementById('recordCountLabel').textContent=`${FLAT.length} records`;
 }
 
-/* ─── PROCESS DATA ─── */
-function processSheetData(data){
-  COLUMNS   = data.columns || [];
-  const rows = data.rows   || [];
-
-  const colMap = {};
-  COLUMNS.forEach(c => colMap[c.id] = c.title);
-
-  FLAT_DATA = rows.map(row => {
-    const obj = { _rowId: row.id, _rowNum: row.rowNumber };
-    (row.cells || []).forEach(cell => {
-      obj[colMap[cell.columnId] || cell.columnId] = cell.displayValue ?? cell.value ?? '';
-    });
+/* ─── PROCESS ─── */
+function processData({columns,rows,name}){
+  COLUMNS=columns;
+  const colMap={}; columns.forEach(c=>colMap[c.id]=c.title);
+  FLAT=rows.map(row=>{
+    const obj={_id:row.id,_num:row.rowNumber};
+    (row.cells||[]).forEach(cell=>{ obj[colMap[cell.columnId]||cell.columnId]=cell.displayValue??cell.value??''; });
     return obj;
   });
-
-  FILTERED = [...FLAT_DATA];
-  document.getElementById('recordCountLabel').textContent = `${FLAT_DATA.length} records loaded`;
-  document.getElementById('allRecordsCount').textContent  = `${FLAT_DATA.length} total records`;
-
+  FILTERED=[...FLAT];
+  document.getElementById('allRecSub').textContent=`${FLAT.length} total records`;
   renderAll();
   buildHeatmap();
   buildAirportPage();
 }
 
 /* ─── DETECT COLUMNS ─── */
-function detectCol(keywords){
-  for(const kw of keywords){
-    const found = COLUMNS.find(c => c.title.toLowerCase().includes(kw.toLowerCase()));
-    if(found) return found.title;
-  }
+function dc(kws){
+  for(const kw of kws){ const c=COLUMNS.find(c=>c.title.toLowerCase().includes(kw.toLowerCase())); if(c) return c.title; }
   return null;
 }
-function cols(){
-  return {
-    date:     detectCol(['date','when','reported on','incident date','event date','submission']),
-    type:     detectCol(['type','incident type','report type','category','kind']),
-    location: detectCol(['location','site','area','airport','place','where']),
-    severity: detectCol(['severity','serious','level','priority','risk']),
-    status:   detectCol(['status','state','stage','outcome']),
-    desc:     detectCol(['description','details','summary','what happened','notes']),
-    reporter: detectCol(['reported by','reporter','name','person','submitted by']),
-  };
-}
+const C=()=>({
+  date:    dc(['date','when','reported on','incident date','event date','submission','time']),
+  type:    dc(['type','incident type','report type','category','kind','classification']),
+  loc:     dc(['location','site','area','airport','place','where','department','facility']),
+  sev:     dc(['severity','serious','level','priority','risk level','impact']),
+  status:  dc(['status','state','stage','outcome','progress']),
+  desc:    dc(['description','details','summary','what happened','notes','narrative']),
+  who:     dc(['reported by','reporter','name','person','submitted by','employee','staff']),
+});
 
 /* ─── RENDER ALL ─── */
-function renderAll(){
-  applyFilters();
-  buildTrendChart();
-  buildTrendsPage();
-  buildPerformancePage();
-}
+function renderAll(){ applyFilters(); buildTrendChart(); buildTrendsPage(); buildPerfPage(); }
 
 /* ─── FILTERS ─── */
 function applyFilters(){
-  const period   = parseInt(document.getElementById('filterPeriod')?.value || 9999);
-  const severity = (document.getElementById('filterSeverity')?.value || '').toLowerCase();
-  const airport  = (document.getElementById('filterAirport')?.value   || '').toLowerCase();
-  const search   = (document.getElementById('searchInput')?.value     || '').toLowerCase();
-  const c        = cols();
-  const cutoff   = new Date(Date.now() - period * 86400000);
+  const period=parseInt(document.getElementById('fPeriod')?.value||9999);
+  const sev=(document.getElementById('fSeverity')?.value||'').toLowerCase();
+  const ap=(document.getElementById('fAirport')?.value||'').toLowerCase();
+  const q=(document.getElementById('fSearch')?.value||'').toLowerCase();
+  const c=C(), cut=new Date(Date.now()-period*86400000);
 
-  FILTERED = FLAT_DATA.filter(row => {
-    if(c.date && row[c.date]){ const d=new Date(row[c.date]); if(!isNaN(d) && d < cutoff) return false; }
-    if(severity && c.severity && !String(row[c.severity]||'').toLowerCase().includes(severity)) return false;
-    if(airport  && c.location && !String(row[c.location]||'').toLowerCase().includes(airport))  return false;
-    if(search){
-      const all = Object.values(row).join(' ').toLowerCase();
-      if(!all.includes(search)) return false;
-    }
+  FILTERED=FLAT.filter(r=>{
+    if(c.date&&r[c.date]){ const d=new Date(r[c.date]); if(!isNaN(d)&&d<cut) return false; }
+    if(sev&&c.sev&&!String(r[c.sev]||'').toLowerCase().includes(sev)) return false;
+    if(ap&&c.loc&&!String(r[c.loc]||'').toLowerCase().includes(ap)) return false;
+    if(q&&!Object.values(r).join(' ').toLowerCase().includes(q)) return false;
     return true;
   });
 
-  renderKPIs();
-  renderMainTable();
-  renderCategoryChart();
-  renderSeverityChart();
-  renderStatusChart();
-  renderLocationChart();
-  renderTopLocations();
-  renderRecentActivity();
-  renderFullTables();
-  updateBadges();
+  renderKPIs(); renderMainTable(); renderCategoryChart(); renderSeverityChart();
+  renderStatusChart(); renderLocationChart(); renderTopLocations(); renderRecentActivity();
+  renderSubPages(); updateBadges();
 }
 
 /* ─── KPIs ─── */
 function renderKPIs(){
-  const c = cols();
-  const total    = FILTERED.length;
-  const isInc    = r => !c.type || (String(r[c.type]||'').toLowerCase().includes('incident') && !String(r[c.type]||'').toLowerCase().includes('near'));
-  const isNM     = r => c.type  && (String(r[c.type]||'').toLowerCase().includes('near') || String(r[c.type]||'').toLowerCase().includes('miss'));
-  const isClosed = r => c.status && (String(r[c.status]||'').toLowerCase().match(/close|resolv|complet/));
-  const isCrit   = r => c.severity && String(r[c.severity]||'').toLowerCase().includes('critical');
-  const isOpen   = r => c.status && String(r[c.status]||'').toLowerCase().match(/^open$|^new$|open/);
-
-  const inc     = FILTERED.filter(isInc).length;
-  const nm      = FILTERED.filter(isNM).length;
-  const closed  = FILTERED.filter(isClosed).length;
-  const crit    = FILTERED.filter(isCrit).length;
-  const open    = FILTERED.filter(isOpen).length;
-  const closePct= total > 0 ? Math.round(closed/total*100) : 0;
-
-  set('kpiTotal',       total);
-  set('kpiTotalSub',    `${FLAT_DATA.length} total · filtered: ${total}`);
-  set('kpiIncidents',   inc);
-  set('kpiIncidentsSub',`${total>0?Math.round(inc/total*100):0}% of filtered records`);
-  set('kpiNearMiss',    nm);
-  set('kpiNearMissSub', c.type ? `Near-miss events logged` : 'Add "Type" column to sheet');
-  set('kpiClosed',      closed);
-  set('kpiClosedSub',   `${closePct}% resolution rate`);
-  set('kpiCritical',    crit);
-  set('kpiCriticalSub', c.severity ? `${total>0?Math.round(crit/total*100):0}% of reports` : 'Add "Severity" column');
-  set('kpiOpen',        open);
-  set('kpiOpenSub',     `${total - closed} unresolved total`);
-
-  set('perfClosed',     closePct + '%');
-  set('perfOpen',       open);
-  set('perfThisMonth',  thisMonth());
-  set('perfAvgMonth',   avgPerMonth());
+  const c=C(), tot=FILTERED.length;
+  const isInc=r=>!c.type||(String(r[c.type]||'').toLowerCase().includes('incident')&&!String(r[c.type]||'').toLowerCase().includes('near'));
+  const isNM=r=>c.type&&(String(r[c.type]||'').toLowerCase().includes('near')||String(r[c.type]||'').toLowerCase().includes('miss'));
+  const isClosed=r=>c.status&&String(r[c.status]||'').toLowerCase().match(/close|resolv|complet/);
+  const isCrit=r=>c.sev&&String(r[c.sev]||'').toLowerCase().includes('critical');
+  const isOpen=r=>c.status&&String(r[c.status]||'').toLowerCase().match(/\bopen\b|\bnew\b/);
+  const inc=FILTERED.filter(isInc).length, nm=FILTERED.filter(isNM).length,
+        cl=FILTERED.filter(isClosed).length, crit=FILTERED.filter(isCrit).length,
+        opn=FILTERED.filter(isOpen).length, clPct=tot>0?Math.round(cl/tot*100):0;
+  s('kTotal',tot); s('kTotalSub',`${FLAT.length} total · showing ${tot}`);
+  s('kInc',inc); s('kIncSub',`${tot>0?Math.round(inc/tot*100):0}% of filtered`);
+  s('kNM',nm); s('kNMSub',c.type?'Near-miss events':'Add "Type" column');
+  s('kClosed',cl); s('kClosedSub',`${clPct}% resolution rate`);
+  s('kCrit',crit); s('kCritSub',c.sev?`${tot>0?Math.round(crit/tot*100):0}% of reports`:'Add "Severity" column');
+  s('kOpen',opn); s('kOpenSub',`${tot-cl} unresolved total`);
+  s('pClosed',clPct+'%'); s('pOpen',opn); s('pAvg',avgPM()); s('pMTD',thisMTD());
 }
+function thisMTD(){const c=C();if(!c.date) return FILTERED.length;const n=new Date();return FILTERED.filter(r=>{const d=new Date(r[c.date]);return!isNaN(d)&&d.getMonth()===n.getMonth()&&d.getFullYear()===n.getFullYear();}).length;}
+function avgPM(){const c=C();if(!c.date) return'—';const ds=FLAT.map(r=>new Date(r[c.date])).filter(d=>!isNaN(d));if(!ds.length) return'—';const mn=new Date(Math.min(...ds)),mx=new Date(Math.max(...ds));const mo=Math.max(1,(mx.getFullYear()-mn.getFullYear())*12+mx.getMonth()-mn.getMonth()+1);return Math.round(FLAT.length/mo);}
+const s=(id,v)=>{const el=document.getElementById(id);if(el) el.innerHTML=String(v);};
+function updateBadges(){const c=C();const inc=FILTERED.filter(r=>!c.type||String(r[c.type]||'').toLowerCase().includes('incident')).length;s('badgeInc',inc);}
 
-function thisMonth(){
-  const c = cols();
-  if(!c.date) return FILTERED.length;
-  const now = new Date();
-  return FILTERED.filter(r => { const d=new Date(r[c.date]); return !isNaN(d) && d.getMonth()===now.getMonth() && d.getFullYear()===now.getFullYear(); }).length;
-}
-function avgPerMonth(){
-  const c = cols();
-  if(!c.date) return '—';
-  const dates = FLAT_DATA.map(r=>new Date(r[c.date])).filter(d=>!isNaN(d));
-  if(!dates.length) return '—';
-  const min=new Date(Math.min(...dates)), max=new Date(Math.max(...dates));
-  const months = Math.max(1,(max.getFullYear()-min.getFullYear())*12+max.getMonth()-min.getMonth()+1);
-  return Math.round(FLAT_DATA.length/months);
-}
+/* ─── COLOUR PALETTE ─── */
+const PAL=['#006600','#CC0000','#f59e0b','#2563eb','#8b5cf6','#0ea5e9','#10b981','#ec4899','#f97316','#6366f1','#84cc16','#14b8a6'];
+const pal=n=>Array.from({length:n},(_,i)=>PAL[i%PAL.length]);
+const countBy=(arr,col)=>{const m={};arr.forEach(r=>{const v=String(r[col]||'Other').trim()||'Other';m[v]=(m[v]||0)+1;});return m;};
+const destroy=k=>{if(charts[k]){charts[k].destroy();delete charts[k];}};
 
-function set(id, val){
-  const el = document.getElementById(id);
-  if(!el) return;
-  el.innerHTML = String(val);
+/* ─── CHART HELPERS ─── */
+function showChart(canvasId, loaderId, phId){
+  const c=document.getElementById(canvasId), l=document.getElementById(loaderId), p=phId?document.getElementById(phId):null;
+  if(l) l.classList.remove('on');
+  if(c) c.style.display='block';
+  if(p) p.style.display='none';
 }
+function showPH(canvasId, loaderId, phId){
+  const c=document.getElementById(canvasId), l=document.getElementById(loaderId), p=phId?document.getElementById(phId):null;
+  if(l) l.classList.remove('on');
+  if(c) c.style.display='none';
+  if(p) p.style.display='flex';
+}
+function startLoader(id){const el=document.getElementById(id);if(el) el.classList.add('on');}
 
-function updateBadges(){
-  const c = cols();
-  const inc = FILTERED.filter(r => !c.type || String(r[c.type]||'').toLowerCase().includes('incident')).length;
-  set('badgeIncidents', inc);
-}
-
-/* ─── CHARTS ─── */
-function palette(n){
-  const base=['#006600','#CC0000','#f59e0b','#2563eb','#8b5cf6','#0ea5e9','#10b981','#ec4899','#f97316','#6366f1','#84cc16','#14b8a6'];
-  return Array.from({length:n},(_,i)=>base[i%base.length]);
-}
-function destroy(key){ if(charts[key]){ charts[key].destroy(); delete charts[key]; } }
-function countBy(arr, col){
-  const map={};
-  arr.forEach(r=>{ const v=String(r[col]||'Other').trim()||'Other'; map[v]=(map[v]||0)+1; });
-  return map;
-}
-
+/* ─── TREND CHART ─── */
 function buildTrendChart(){
-  const c = cols();
-  const canvasId = 'trendChart';
-  hideLoader('Trend'); showLoader('Trend');
+  const c=C(); startLoader('ldTrend');
   setTimeout(()=>{
-    if(!c.date){ hideLoader('Trend'); return; }
-    const map={};
-    FLAT_DATA.forEach(r=>{ const d=new Date(r[c.date]); if(isNaN(d)) return; const k=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`; map[k]=(map[k]||0)+1; });
-    const sorted=Object.keys(map).sort();
-    const labels=sorted.map(k=>{ const[y,m]=k.split('-'); return `${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+m-1]}'${y.slice(2)}`; });
+    if(!c.date){showPH('cTrend','ldTrend','phTrend');return;}
+    const m={};
+    FLAT.forEach(r=>{const d=new Date(r[c.date]);if(isNaN(d))return;const k=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;m[k]=(m[k]||0)+1;});
+    const sk=Object.keys(m).sort();
+    const lbl=sk.map(k=>{const[y,mo]=k.split('-');return`${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+mo-1]}'${y.slice(2)}`;});
     destroy('trend');
-    charts.trend = new Chart(document.getElementById(canvasId),{
-      type:'line',
-      data:{ labels, datasets:[{ label:'Safety Reports', data:sorted.map(k=>map[k]), borderColor:'#006600', backgroundColor:'rgba(0,102,0,.1)', tension:.4, fill:true, pointRadius:4, pointBackgroundColor:'#006600', pointHoverRadius:6 }] },
-      options:{ responsive:true, plugins:{legend:{display:false}}, scales:{ y:{beginAtZero:true,grid:{color:'rgba(0,0,0,.04)'}}, x:{grid:{display:false},ticks:{maxRotation:45,font:{size:10}}} } }
-    });
-    hideLoader('Trend'); showCanvas(canvasId);
-  },300);
+    charts.trend=new Chart(document.getElementById('cTrend'),{type:'line',data:{labels:lbl,datasets:[{label:'Reports',data:sk.map(k=>m[k]),borderColor:'#006600',backgroundColor:'rgba(0,102,0,.1)',tension:.4,fill:true,pointRadius:4,pointBackgroundColor:'#006600',pointHoverRadius:7}]},options:{responsive:true,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,grid:{color:'rgba(0,0,0,.04)'}},x:{grid:{display:false},ticks:{maxRotation:45,font:{size:10}}}}}});
+    showChart('cTrend','ldTrend','phTrend');
+  },200);
 }
 
 function renderCategoryChart(){
-  const c=cols(); const col=c.type||c.location||COLUMNS[1]?.title;
-  hideLoader('Cat'); showLoader('Cat');
+  const c=C(); const col=c.type||c.loc||COLUMNS[1]?.title; startLoader('ldCat');
   setTimeout(()=>{
-    if(!col){ hideLoader('Cat'); return; }
-    const map=countBy(FILTERED,col);
-    const keys=Object.keys(map).slice(0,10); const vals=keys.map(k=>map[k]);
+    if(!col){showPH('cCat','ldCat','phCat');return;}
+    const m=countBy(FILTERED,col); const k=Object.keys(m).slice(0,10);
     destroy('cat');
-    charts.cat = new Chart(document.getElementById('categoryChart'),{
-      type:'doughnut',
-      data:{ labels:keys, datasets:[{ data:vals, backgroundColor:palette(keys.length), borderWidth:0, hoverOffset:8 }] },
-      options:{ responsive:true, cutout:'62%', plugins:{ legend:{ position:'bottom', labels:{ padding:8, font:{size:11} } } } }
-    });
-    hideLoader('Cat'); showCanvas('categoryChart');
-  },200);
+    charts.cat=new Chart(document.getElementById('cCat'),{type:'doughnut',data:{labels:k,datasets:[{data:k.map(v=>m[v]),backgroundColor:pal(k.length),borderWidth:0,hoverOffset:8}]},options:{responsive:true,cutout:'62%',plugins:{legend:{position:'bottom',labels:{padding:8,font:{size:11}}}}}});
+    showChart('cCat','ldCat','phCat');
+  },150);
 }
 
 function renderSeverityChart(){
-  const c=cols();
-  if(!c.severity){ hideLoader('Sev'); return; }
-  hideLoader('Sev'); showLoader('Sev');
+  const c=C(); startLoader('ldSev');
   setTimeout(()=>{
-    const map=countBy(FILTERED,c.severity);
-    const order=['Critical','High','Medium','Low'];
-    const keys=order.filter(k=>map[k]).concat(Object.keys(map).filter(k=>!order.includes(k)));
-    const colors=keys.map(k=>({Critical:'#dc2626',High:'#ea580c',Medium:'#d97706',Low:'#16a34a'}[k]||'#64748b'));
+    if(!c.sev){showPH('cSev','ldSev','phSev');return;}
+    const m=countBy(FILTERED,c.sev); const ord=['Critical','High','Medium','Low'];
+    const k=ord.filter(x=>m[x]).concat(Object.keys(m).filter(x=>!ord.includes(x)));
+    const col=k.map(x=>({Critical:'#dc2626',High:'#ea580c',Medium:'#d97706',Low:'#16a34a'}[x]||'#64748b'));
     destroy('sev');
-    charts.sev = new Chart(document.getElementById('severityChart'),{
-      type:'bar',
-      data:{ labels:keys, datasets:[{ data:keys.map(k=>map[k]||0), backgroundColor:colors, borderRadius:7, borderSkipped:false }] },
-      options:{ responsive:true, plugins:{legend:{display:false}}, scales:{ y:{beginAtZero:true,grid:{color:'rgba(0,0,0,.04)'}}, x:{grid:{display:false}} } }
-    });
-    hideLoader('Sev'); showCanvas('severityChart');
-  },200);
+    charts.sev=new Chart(document.getElementById('cSev'),{type:'bar',data:{labels:k,datasets:[{data:k.map(v=>m[v]||0),backgroundColor:col,borderRadius:7,borderSkipped:false}]},options:{responsive:true,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,grid:{color:'rgba(0,0,0,.04)'}},x:{grid:{display:false}}}}});
+    showChart('cSev','ldSev','phSev');
+  },150);
 }
 
 function renderStatusChart(){
-  const c=cols();
-  if(!c.status){ hideLoader('Stat'); return; }
-  hideLoader('Stat'); showLoader('Stat');
+  const c=C(); startLoader('ldStat');
   setTimeout(()=>{
-    const map=countBy(FILTERED,c.status);
-    const keys=Object.keys(map);
+    if(!c.status){showPH('cStat','ldStat','phStat');return;}
+    const m=countBy(FILTERED,c.status); const k=Object.keys(m);
     destroy('stat');
-    charts.stat = new Chart(document.getElementById('statusChart'),{
-      type:'pie',
-      data:{ labels:keys, datasets:[{ data:keys.map(k=>map[k]), backgroundColor:palette(keys.length), borderWidth:0, hoverOffset:5 }] },
-      options:{ responsive:true, plugins:{ legend:{ position:'bottom', labels:{ padding:8, font:{size:11} } } } }
-    });
-    hideLoader('Stat'); showCanvas('statusChart');
-  },200);
+    charts.stat=new Chart(document.getElementById('cStat'),{type:'pie',data:{labels:k,datasets:[{data:k.map(v=>m[v]),backgroundColor:pal(k.length),borderWidth:0,hoverOffset:5}]},options:{responsive:true,plugins:{legend:{position:'bottom',labels:{padding:8,font:{size:11}}}}}});
+    showChart('cStat','ldStat','phStat');
+  },150);
 }
 
 function renderLocationChart(){
-  const c=cols();
-  if(!c.location){ hideLoader('Loc'); return; }
-  hideLoader('Loc'); showLoader('Loc');
+  const c=C(); startLoader('ldLoc');
   setTimeout(()=>{
-    const map=countBy(FILTERED,c.location);
-    const sorted=Object.entries(map).sort((a,b)=>b[1]-a[1]).slice(0,8);
+    if(!c.loc){showPH('cLoc','ldLoc','phLoc');return;}
+    const m=countBy(FILTERED,c.loc); const top=Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,8);
     destroy('loc');
-    charts.loc = new Chart(document.getElementById('locationChart'),{
-      type:'bar',
-      data:{ labels:sorted.map(e=>e[0]), datasets:[{ data:sorted.map(e=>e[1]), backgroundColor:palette(sorted.length), borderRadius:7, borderSkipped:false }] },
-      options:{ indexAxis:'y', responsive:true, plugins:{legend:{display:false}}, scales:{ x:{beginAtZero:true,grid:{color:'rgba(0,0,0,.04)'}}, y:{grid:{display:false},ticks:{font:{size:11}}} } }
-    });
-    hideLoader('Loc'); showCanvas('locationChart');
-  },200);
+    charts.loc=new Chart(document.getElementById('cLoc'),{type:'bar',data:{labels:top.map(e=>e[0]),datasets:[{data:top.map(e=>e[1]),backgroundColor:pal(top.length),borderRadius:7,borderSkipped:false}]},options:{indexAxis:'y',responsive:true,plugins:{legend:{display:false}},scales:{x:{beginAtZero:true,grid:{color:'rgba(0,0,0,.04)'}},y:{grid:{display:false},ticks:{font:{size:11}}}}}});
+    showChart('cLoc','ldLoc','phLoc');
+  },150);
 }
 
-/* ─── TABLE RENDER ─── */
-function sevBadge(v){
-  if(!v) return '<span style="color:var(--text-muted)">—</span>';
-  const l=v.toString().toLowerCase();
-  if(l.includes('critical')) return `<span class="badge critical">Critical</span>`;
-  if(l.includes('high'))     return `<span class="badge high">High</span>`;
-  if(l.includes('medium')||l.includes('mod')) return `<span class="badge medium">Medium</span>`;
-  if(l.includes('low'))      return `<span class="badge low">Low</span>`;
-  return `<span class="badge low">${v}</span>`;
-}
-function statusBadge(v){
-  if(!v) return '<span style="color:var(--text-muted)">—</span>';
-  const l=v.toString().toLowerCase();
-  if(l.match(/close|resolv|complet/)) return `<span class="badge closed">${v}</span>`;
-  if(l.match(/progress|review|pend/)) return `<span class="badge inprog">${v}</span>`;
-  return `<span class="badge open">${v}</span>`;
-}
-function fmtDate(v){
-  if(!v) return '—';
-  const d=new Date(v); return isNaN(d)?v:d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});
+/* ─── TABLE HELPERS ─── */
+const fmtDate=v=>{if(!v)return'—';const d=new Date(v);return isNaN(d)?v:d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});};
+const sevBadge=v=>{if(!v)return'<span style="color:var(--text-muted)">—</span>';const l=v.toString().toLowerCase();if(l.includes('critical'))return`<span class="badge critical">Critical</span>`;if(l.includes('high'))return`<span class="badge high">High</span>`;if(l.includes('medium')||l.includes('mod'))return`<span class="badge medium">Medium</span>`;if(l.includes('low'))return`<span class="badge low">Low</span>`;return`<span class="badge low">${v}</span>`;};
+const statBadge=v=>{if(!v)return'<span style="color:var(--text-muted)">—</span>';const l=v.toString().toLowerCase();if(l.match(/close|resolv|complet/))return`<span class="badge closed">${v}</span>`;if(l.match(/progress|review|pend/))return`<span class="badge inprog">${v}</span>`;return`<span class="badge open">${v}</span>`;};
+
+function renderGenericTable(rows,theadId,tbodyId,tableId,loaderId,maxRows=null){
+  const c=C(), disp=COLUMNS.slice(0,10).map(col=>col.title);
+  const tbl=document.getElementById(tableId);
+  document.getElementById(theadId).innerHTML=`<tr>${disp.map(col=>`<th>${col}</th>`).join('')}</tr>`;
+  const show=maxRows?rows.slice(0,maxRows):rows;
+  if(!show.length){
+    document.getElementById(tbodyId).innerHTML=`<tr><td colspan="${disp.length}"><div class="empty-state"><i class="fas fa-inbox"></i><h4>No records found</h4><p>Adjust your filters</p></div></td></tr>`;
+  }else{
+    document.getElementById(tbodyId).innerHTML=show.map(r=>`<tr>${disp.map(col=>{const v=r[col]||'';if(col===c.sev)return`<td>${sevBadge(v)}</td>`;if(col===c.status)return`<td>${statBadge(v)}</td>`;if(col===c.date)return`<td>${fmtDate(v)}</td>`;return`<td style="max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${String(v).replace(/"/g,"'")}">${v||'—'}</td>`;}).join('')}</tr>`).join('');
+  }
+  const l=document.getElementById(loaderId); if(l) l.classList.remove('on');
+  if(tbl) tbl.style.display='table';
 }
 
 function renderMainTable(){
-  const c=cols();
-  const display=COLUMNS.slice(0,8).map(c=>c.title);
-  const head=document.getElementById('mainTableHead');
-  const body=document.getElementById('mainTableBody');
-  head.innerHTML=`<tr>${display.map(col=>`<th>${col}</th>`).join('')}</tr>`;
-  const rows=FILTERED.slice(0,20);
-  if(!rows.length){ body.innerHTML=`<tr><td colspan="${display.length}" style="text-align:center;padding:32px;color:var(--text-muted)">No records match the current filters</td></tr>`; }
-  else body.innerHTML=rows.map(r=>`<tr>${display.map(col=>{ const v=r[col]||''; if(col===c.severity) return `<td>${sevBadge(v)}</td>`; if(col===c.status) return `<td>${statusBadge(v)}</td>`; if(col===c.date) return `<td>${fmtDate(v)}</td>`; return `<td style="max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${String(v).replace(/"/g,"'")}">${v||'—'}</td>`; }).join('')}</tr>`).join('');
-  set('tableSubtitle', `Showing ${rows.length} of ${FILTERED.length} filtered records`);
-  hideLoader('Table'); showTable('mainTable');
+  renderGenericTable(FILTERED,'mainThead','mainTbody','mainTbl','ldTable',20);
+  s('tblSub',`Showing ${Math.min(20,FILTERED.length)} of ${FILTERED.length} filtered records`);
 }
 
-function renderGenericTable(rows, headEl, bodyEl, tableEl, loaderId){
-  const c=cols();
-  const display=COLUMNS.slice(0,10).map(col=>col.title);
-  headEl.innerHTML=`<tr>${display.map(col=>`<th>${col}</th>`).join('')}</tr>`;
-  if(!rows.length){ bodyEl.innerHTML=`<tr><td colspan="${display.length}"><div class="empty-state"><i class="fas fa-inbox"></i><h4>No records found</h4><p>Adjust your filters or check your data</p></div></td></tr>`; }
-  else bodyEl.innerHTML=rows.map(r=>`<tr>${display.map(col=>{ const v=r[col]||''; if(col===c.severity) return `<td>${sevBadge(v)}</td>`; if(col===c.status) return `<td>${statusBadge(v)}</td>`; if(col===c.date) return `<td>${fmtDate(v)}</td>`; return `<td style="max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${String(v).replace(/"/g,"'")}">${v||'—'}</td>`; }).join('')}</tr>`).join('');
-  hideLoader(loaderId); showTable(tableEl.id);
-}
-
-function renderFullTables(){
-  const c=cols();
-  const inc=c.type ? FILTERED.filter(r=>String(r[c.type]||'').toLowerCase().includes('incident')) : FILTERED;
-  const nm =c.type ? FILTERED.filter(r=>{ const t=String(r[c.type]||'').toLowerCase(); return t.includes('near')||t.includes('miss'); }) : [];
-  renderGenericTable(inc, document.getElementById('incTableHead'), document.getElementById('incTableBody'), document.getElementById('incTable'),'Inc');
-  renderGenericTable(nm,  document.getElementById('nmTableHead'),  document.getElementById('nmTableBody'),  document.getElementById('nmTable'),'NM');
-  renderGenericTable(FILTERED, document.getElementById('allTableHead'), document.getElementById('allTableBody'), document.getElementById('allTable'),'All');
-  set('allRecordsCount', `${FILTERED.length} of ${FLAT_DATA.length} records`);
+/* ─── SUB-PAGES ─── */
+function renderSubPages(){
+  const c=C();
+  const inc=c.type?FILTERED.filter(r=>String(r[c.type]||'').toLowerCase().includes('incident')):FILTERED;
+  const nm=c.type?FILTERED.filter(r=>{const t=String(r[c.type]||'').toLowerCase();return t.includes('near')||t.includes('miss');}):[];
+  renderGenericTable(inc,'incThead','incTbody','incTbl','ldInc');
+  renderGenericTable(nm,'nmThead','nmTbody','nmTbl','ldNM');
+  renderGenericTable(FILTERED,'allThead','allTbody','allTbl','ldAll');
+  s('allRecSub',`${FILTERED.length} of ${FLAT.length} records`);
 }
 
 /* ─── LISTS ─── */
 function renderTopLocations(){
-  const c=cols();
-  const el=document.getElementById('topLocations');
-  if(!c.location){ el.innerHTML=`<li style="color:var(--text-muted);font-size:12.5px;padding:12px 0"><i class="fas fa-info-circle" style="margin-right:6px"></i>Add a "Location" or "Airport" column to see this breakdown</li>`; hideLoader('Locs'); showList('topLocations'); return; }
-  const map=countBy(FILTERED,c.location);
-  const top=Object.entries(map).sort((a,b)=>b[1]-a[1]).slice(0,5);
-  const icons=['🛫','🏗️','🔧','🏢','🌿'];
-  el.innerHTML=top.map(([name,cnt],i)=>`<li><div class="il-icon" style="background:#f0fdf4;font-size:16px">${icons[i]||'📍'}</div><div class="il-text"><strong>${name}</strong><span>${cnt} report${cnt>1?'s':''}</span></div><div class="il-val" style="color:var(--accent)">${cnt}</div></li>`).join('');
-  hideLoader('Locs'); showList('topLocations');
+  const c=C(), el=document.getElementById('topLocList');
+  if(!c.loc){ el.innerHTML=`<li style="color:var(--text-muted);font-size:12px;padding:12px 0"><i class="fas fa-info-circle" style="margin-right:6px"></i>Add a "Location" or "Airport" column to see breakdown</li>`; }
+  else{
+    const m=countBy(FILTERED,c.loc), top=Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,5);
+    const icons=['🛫','🏗️','🔧','🏢','🌿'];
+    el.innerHTML=top.map(([nm,cnt],i)=>`<li><div class="il-icon" style="background:#f0fdf4;font-size:15px">${icons[i]||'📍'}</div><div class="il-text"><strong>${nm}</strong><span>${cnt} report${cnt>1?'s':''}</span></div><div class="il-val" style="color:var(--accent)">${cnt}</div></li>`).join('');
+  }
+  const l=document.getElementById('ldTopL'); if(l) l.classList.remove('on');
+  el.style.display='block';
 }
 
 function renderRecentActivity(){
-  const c=cols();
-  const el=document.getElementById('recentActivity');
-  const recent=[...FLAT_DATA].slice(-5).reverse();
-  el.innerHTML=recent.map(r=>{
+  const c=C(), el=document.getElementById('recentList');
+  const rec=[...FLAT].slice(-5).reverse();
+  el.innerHTML=rec.map(r=>{
     const label=r[c.type||Object.keys(r)[2]]||'Record';
-    const date=fmtDate(r[c.date]||'');
-    const loc=r[c.location]||'';
-    return `<li><div class="il-icon" style="background:#f0fdf4;color:var(--primary);font-size:13px"><i class="fas fa-file-lines"></i></div><div class="il-text"><strong>${label}</strong><span>${date}${loc?' · '+loc:''}</span></div></li>`;
+    const date=fmtDate(r[c.date]||''), loc=r[c.loc]||'';
+    return`<li><div class="il-icon" style="background:#f0fdf4;color:var(--primary);font-size:13px"><i class="fas fa-file-lines"></i></div><div class="il-text"><strong>${label}</strong><span>${date}${loc?' · '+loc:''}</span></div></li>`;
   }).join('');
-  hideLoader('Recent'); showList('recentActivity');
+  const l=document.getElementById('ldRecent'); if(l) l.classList.remove('on');
+  el.style.display='block';
 }
 
 /* ─── TRENDS PAGE ─── */
 function buildTrendsPage(){
-  const c=cols();
-  if(!c.date) return;
-  const monthMap={}, sevMap={Critical:{},High:{}};
-  FLAT_DATA.forEach(r=>{
+  const c=C(); if(!c.date) return;
+  const mM={}, sM={Critical:{},High:{}};
+  FLAT.forEach(r=>{
     const d=new Date(r[c.date]); if(isNaN(d)) return;
     const k=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;
-    monthMap[k]=(monthMap[k]||0)+1;
-    if(c.severity){
-      const sv=String(r[c.severity]||'').toLowerCase();
-      if(sv.includes('critical')) sevMap.Critical[k]=(sevMap.Critical[k]||0)+1;
-      if(sv.includes('high'))     sevMap.High[k]=(sevMap.High[k]||0)+1;
+    mM[k]=(mM[k]||0)+1;
+    if(c.sev){
+      const sv=String(r[c.sev]||'').toLowerCase();
+      if(sv.includes('critical')) sM.Critical[k]=(sM.Critical[k]||0)+1;
+      if(sv.includes('high'))     sM.High[k]=(sM.High[k]||0)+1;
     }
   });
-  const sorted=Object.keys(monthMap).sort();
-  const labels=sorted.map(k=>{ const[y,m]=k.split('-'); return `${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+m-1]}'${y.slice(2)}`; });
+  const sk=Object.keys(mM).sort();
+  const lbl=sk.map(k=>{const[y,mo]=k.split('-');return`${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+mo-1]}'${y.slice(2)}`;});
 
   setTimeout(()=>{
-    destroy('longTrend');
-    charts.longTrend=new Chart(document.getElementById('longTrendChart'),{ type:'line', data:{ labels, datasets:[{ label:'Reports', data:sorted.map(k=>monthMap[k]), borderColor:'#006600', backgroundColor:'rgba(0,102,0,.08)', tension:.4, fill:true, pointRadius:3 }] }, options:{ responsive:true, plugins:{legend:{display:false}}, scales:{ y:{beginAtZero:true,grid:{color:'rgba(0,0,0,.04)'}}, x:{grid:{display:false},ticks:{maxRotation:45,font:{size:10}}} } } });
-    document.getElementById('longTrendChart').style.display='block';
-    hideLoader('LT');
+    destroy('lt');
+    charts.lt=new Chart(document.getElementById('cLongTrend'),{type:'line',data:{labels:lbl,datasets:[{label:'Reports',data:sk.map(k=>mM[k]),borderColor:'#006600',backgroundColor:'rgba(0,102,0,.08)',tension:.4,fill:true,pointRadius:3}]},options:{responsive:true,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,grid:{color:'rgba(0,0,0,.04)'}},x:{grid:{display:false},ticks:{maxRotation:45,font:{size:10}}}}}});
+    document.getElementById('cLongTrend').style.display='block';
+    const l1=document.getElementById('ldLT'); if(l1) l1.classList.remove('on');
 
-    destroy('sevTrend');
-    charts.sevTrend=new Chart(document.getElementById('severityTrendChart'),{ type:'line', data:{ labels, datasets:[ { label:'Critical', data:sorted.map(k=>sevMap.Critical[k]||0), borderColor:'#dc2626', backgroundColor:'rgba(220,38,38,.08)', tension:.4, fill:true, pointRadius:3 }, { label:'High', data:sorted.map(k=>sevMap.High[k]||0), borderColor:'#f59e0b', backgroundColor:'rgba(245,158,11,.06)', tension:.4, fill:true, pointRadius:3 } ] }, options:{ responsive:true, plugins:{legend:{position:'bottom',labels:{font:{size:11}}}}, scales:{ y:{beginAtZero:true,grid:{color:'rgba(0,0,0,.04)'}}, x:{grid:{display:false},ticks:{maxRotation:45,font:{size:10}}} } } });
-    document.getElementById('severityTrendChart').style.display='block';
-    hideLoader('SevT');
+    destroy('sevt');
+    charts.sevt=new Chart(document.getElementById('cSevTrend'),{type:'line',data:{labels:lbl,datasets:[{label:'Critical',data:sk.map(k=>sM.Critical[k]||0),borderColor:'#dc2626',backgroundColor:'rgba(220,38,38,.08)',tension:.4,fill:true,pointRadius:3},{label:'High',data:sk.map(k=>sM.High[k]||0),borderColor:'#f59e0b',backgroundColor:'rgba(245,158,11,.06)',tension:.4,fill:true,pointRadius:3}]},options:{responsive:true,plugins:{legend:{position:'bottom',labels:{font:{size:11}}}},scales:{y:{beginAtZero:true,grid:{color:'rgba(0,0,0,.04)'}},x:{grid:{display:false},ticks:{maxRotation:45,font:{size:10}}}}}});
+    document.getElementById('cSevTrend').style.display='block';
+    const l2=document.getElementById('ldSevT'); if(l2) l2.classList.remove('on');
 
     const dow=new Array(7).fill(0);
-    FLAT_DATA.forEach(r=>{ const d=new Date(r[c.date]); if(!isNaN(d)) dow[d.getDay()]++; });
+    FLAT.forEach(r=>{const d=new Date(r[c.date]);if(!isNaN(d))dow[d.getDay()]++;});
     destroy('dow');
-    charts.dow=new Chart(document.getElementById('dowChart'),{ type:'bar', data:{ labels:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], datasets:[{ data:dow, backgroundColor:dow.map(v=>v===Math.max(...dow)?'#CC0000':'#006600'), borderRadius:7, borderSkipped:false }] }, options:{ responsive:true, plugins:{legend:{display:false}}, scales:{ y:{beginAtZero:true,grid:{color:'rgba(0,0,0,.04)'}}, x:{grid:{display:false}} } } });
-    document.getElementById('dowChart').style.display='block'; hideLoader('DOW');
+    charts.dow=new Chart(document.getElementById('cDOW'),{type:'bar',data:{labels:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],datasets:[{data:dow,backgroundColor:dow.map(v=>v===Math.max(...dow)?'#CC0000':'#006600'),borderRadius:7,borderSkipped:false}]},options:{responsive:true,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,grid:{color:'rgba(0,0,0,.04)'}},x:{grid:{display:false}}}}});
+    document.getElementById('cDOW').style.display='block';
+    const l3=document.getElementById('ldDOW'); if(l3) l3.classList.remove('on');
 
-    const calM=new Array(12).fill(0);
-    FLAT_DATA.forEach(r=>{ const d=new Date(r[c.date]); if(!isNaN(d)) calM[d.getMonth()]++; });
-    destroy('monthlyDist');
-    charts.monthlyDist=new Chart(document.getElementById('monthlyDistChart'),{ type:'bar', data:{ labels:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], datasets:[{ data:calM, backgroundColor:palette(12), borderRadius:7, borderSkipped:false }] }, options:{ responsive:true, plugins:{legend:{display:false}}, scales:{ y:{beginAtZero:true,grid:{color:'rgba(0,0,0,.04)'}}, x:{grid:{display:false}} } } });
-    document.getElementById('monthlyDistChart').style.display='block'; hideLoader('MD');
+    const cal=new Array(12).fill(0);
+    FLAT.forEach(r=>{const d=new Date(r[c.date]);if(!isNaN(d))cal[d.getMonth()]++;});
+    destroy('md');
+    charts.md=new Chart(document.getElementById('cMonthDist'),{type:'bar',data:{labels:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],datasets:[{data:cal,backgroundColor:pal(12),borderRadius:7,borderSkipped:false}]},options:{responsive:true,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,grid:{color:'rgba(0,0,0,.04)'}},x:{grid:{display:false}}}}});
+    document.getElementById('cMonthDist').style.display='block';
+    const l4=document.getElementById('ldMD'); if(l4) l4.classList.remove('on');
 
     if(c.type){
-      const typeM={};
-      FLAT_DATA.forEach(r=>{ const d=new Date(r[c.date]); if(isNaN(d)) return; const k=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`; const t=String(r[c.type]||'Other'); if(!typeM[t]) typeM[t]={}; typeM[t][k]=(typeM[t][k]||0)+1; });
-      const types=Object.keys(typeM); const pal=palette(types.length);
-      destroy('typeStack');
-      charts.typeStack=new Chart(document.getElementById('typeStackChart'),{ type:'bar', data:{ labels, datasets:types.map((t,i)=>({ label:t, data:sorted.map(k=>typeM[t][k]||0), backgroundColor:pal[i], borderRadius:3, stack:'s' })) }, options:{ responsive:true, plugins:{legend:{position:'bottom',labels:{font:{size:10},padding:6}}}, scales:{ y:{beginAtZero:true,stacked:true,grid:{color:'rgba(0,0,0,.04)'}}, x:{stacked:true,grid:{display:false},ticks:{font:{size:10},maxRotation:45}} } } });
-      document.getElementById('typeStackChart').style.display='block';
+      const tM={};
+      FLAT.forEach(r=>{const d=new Date(r[c.date]);if(isNaN(d))return;const k=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;const t=String(r[c.type]||'Other');if(!tM[t])tM[t]={};tM[t][k]=(tM[t][k]||0)+1;});
+      const types=Object.keys(tM), p2=pal(types.length);
+      destroy('ts');
+      charts.ts=new Chart(document.getElementById('cTypeStack'),{type:'bar',data:{labels:lbl,datasets:types.map((t,i)=>({label:t,data:sk.map(k=>tM[t][k]||0),backgroundColor:p2[i],borderRadius:3,stack:'s'}))},options:{responsive:true,plugins:{legend:{position:'bottom',labels:{font:{size:10},padding:6}}},scales:{y:{beginAtZero:true,stacked:true,grid:{color:'rgba(0,0,0,.04)'}},x:{stacked:true,grid:{display:false},ticks:{font:{size:10},maxRotation:45}}}}});
+      document.getElementById('cTypeStack').style.display='block';
     }
-    hideLoader('TS');
-  },400);
+    const l5=document.getElementById('ldTS'); if(l5) l5.classList.remove('on');
+  },300);
 }
 
 /* ─── PERFORMANCE PAGE ─── */
-function buildPerformancePage(){
-  const c=cols();
+function buildPerfPage(){
+  const c=C();
   setTimeout(()=>{
-    if(c.date && c.status){
-      const mM={}, clM={};
-      FLAT_DATA.forEach(r=>{ const d=new Date(r[c.date]); if(isNaN(d)) return; const k=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`; mM[k]=(mM[k]||0)+1; if(String(r[c.status]||'').toLowerCase().match(/close|resolv/)) clM[k]=(clM[k]||0)+1; });
-      const s2=Object.keys(mM).sort();
-      const l2=s2.map(k=>{ const[y,m]=k.split('-'); return ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+m-1]; });
-      destroy('statTrend');
-      charts.statTrend=new Chart(document.getElementById('statusTrendChart'),{ type:'bar', data:{ labels:l2, datasets:[{ label:'Total', data:s2.map(k=>mM[k]), backgroundColor:'rgba(0,102,0,.2)', borderRadius:4, stack:'s' },{ label:'Closed', data:s2.map(k=>clM[k]||0), backgroundColor:'rgba(0,102,0,.7)', borderRadius:4, stack:'s' }] }, options:{ responsive:true, plugins:{legend:{position:'bottom',labels:{font:{size:11}}}}, scales:{ y:{beginAtZero:true,stacked:true,grid:{color:'rgba(0,0,0,.04)'}}, x:{stacked:true,grid:{display:false},ticks:{font:{size:10}}} } } });
+    if(c.date&&c.status){
+      const mM={},clM={};
+      FLAT.forEach(r=>{const d=new Date(r[c.date]);if(isNaN(d))return;const k=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;mM[k]=(mM[k]||0)+1;if(String(r[c.status]||'').toLowerCase().match(/close|resolv/))clM[k]=(clM[k]||0)+1;});
+      const sk=Object.keys(mM).sort();
+      const lbl=sk.map(k=>{const[y,mo]=k.split('-');return['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+mo-1];});
+      destroy('stTrend');
+      charts.stTrend=new Chart(document.getElementById('cStatTrend'),{type:'bar',data:{labels:lbl,datasets:[{label:'Total',data:sk.map(k=>mM[k]),backgroundColor:'rgba(0,102,0,.2)',borderRadius:4,stack:'s'},{label:'Closed',data:sk.map(k=>clM[k]||0),backgroundColor:'rgba(0,102,0,.7)',borderRadius:4,stack:'s'}]},options:{responsive:true,plugins:{legend:{position:'bottom',labels:{font:{size:11}}}},scales:{y:{beginAtZero:true,stacked:true,grid:{color:'rgba(0,0,0,.04)'}},x:{stacked:true,grid:{display:false},ticks:{font:{size:10}}}}}});
     }
-    const sevLvls=['Critical','High','Medium','Low','Near Miss'];
-    const sevCts=sevLvls.map(s=>{ if(s==='Near Miss'){ return c.type ? FLAT_DATA.filter(r=>String(r[c.type]||'').toLowerCase().includes('near')).length : 0; } return c.severity ? FLAT_DATA.filter(r=>String(r[c.severity]||'').toLowerCase().includes(s.toLowerCase())).length : 0; });
-    const mx=Math.max(...sevCts,1);
+    const sLvls=['Critical','High','Medium','Low','Near Miss'];
+    const sCts=sLvls.map(sv=>sv==='Near Miss'?(c.type?FLAT.filter(r=>String(r[c.type]||'').toLowerCase().includes('near')).length:0):(c.sev?FLAT.filter(r=>String(r[c.sev]||'').toLowerCase().includes(sv.toLowerCase())).length:0));
+    const mx=Math.max(...sCts,1);
     destroy('radar');
-    charts.radar=new Chart(document.getElementById('kpiRadar'),{ type:'radar', data:{ labels:sevLvls, datasets:[{ label:'Distribution', data:sevCts.map(v=>Math.round(v/mx*100)), backgroundColor:'rgba(0,102,0,.15)', borderColor:'#006600', pointBackgroundColor:'#006600', pointRadius:4 },{ label:'Baseline', data:Array(5).fill(50), backgroundColor:'rgba(204,0,0,.05)', borderColor:'#CC0000', borderDash:[5,5], pointRadius:0 }] }, options:{ responsive:true, scales:{ r:{ min:0, max:100, ticks:{font:{size:10},stepSize:25}, grid:{color:'rgba(0,0,0,.06)'}, pointLabels:{font:{size:11}} } }, plugins:{legend:{position:'bottom',labels:{font:{size:11}}}} } });
-  },400);
+    charts.radar=new Chart(document.getElementById('cRadar'),{type:'radar',data:{labels:sLvls,datasets:[{label:'Distribution',data:sCts.map(v=>Math.round(v/mx*100)),backgroundColor:'rgba(0,102,0,.15)',borderColor:'#006600',pointBackgroundColor:'#006600',pointRadius:4},{label:'Baseline',data:Array(5).fill(50),backgroundColor:'rgba(204,0,0,.05)',borderColor:'#CC0000',borderDash:[5,5],pointRadius:0}]},options:{responsive:true,scales:{r:{min:0,max:100,ticks:{font:{size:10},stepSize:25},grid:{color:'rgba(0,0,0,.06)'},pointLabels:{font:{size:11}}}},plugins:{legend:{position:'bottom',labels:{font:{size:11}}}}}});
+  },300);
 }
 
 /* ─── AIRPORT PAGE ─── */
 const PT_AIRPORTS=[{code:'LIS',name:'Lisboa',full:'Humberto Delgado'},{code:'OPO',name:'Porto',full:'Francisco Sá Carneiro'},{code:'FAO',name:'Faro',full:'International'},{code:'FNC',name:'Funchal',full:'Cristiano Ronaldo'},{code:'PDL',name:'Ponta Delgada',full:'João Paulo II'}];
+let currAP='';
 
 function buildAirportPage(){
-  const c=cols();
-  const grid=document.getElementById('airportCards');
-  const counts={};
-  PT_AIRPORTS.forEach(ap=>{
-    counts[ap.code] = c.location ? FLAT_DATA.filter(r=>String(r[c.location]||'').toUpperCase().includes(ap.code)).length : Math.floor(Math.random()*12);
-  });
-  grid.innerHTML=PT_AIRPORTS.map(ap=>`
-    <div class="airport-card ${ap.code===currentAirport?'active-ap':''}" onclick="switchAirport('${ap.code}')">
-      <div class="ap-iata">${ap.code}</div>
-      <h4>${ap.name}</h4>
-      <p>${ap.full}</p>
-      <div class="ap-stat"><span>Reports</span><strong>${counts[ap.code]}</strong></div>
-    </div>`).join('');
+  const c=C(), grid=document.getElementById('airportGrid'), counts={};
+  PT_AIRPORTS.forEach(ap=>{ counts[ap.code]=c.loc?FLAT.filter(r=>String(r[c.loc]||'').toUpperCase().includes(ap.code)).length:0; });
+  grid.innerHTML=PT_AIRPORTS.map(ap=>`<div class="airport-card${ap.code===currAP?' active-ap':''}" onclick="switchAirport('${ap.code}')"><div class="ap-iata">${ap.code}</div><h4>${ap.name}</h4><p>${ap.full}</p><div class="ap-stat"><span>Reports</span><strong>${counts[ap.code]}</strong></div></div>`).join('');
 
-  const apLabels=PT_AIRPORTS.map(a=>a.code);
-  const apData=PT_AIRPORTS.map(a=>counts[a.code]);
-  destroy('apCompare');
-  charts.apCompare=new Chart(document.getElementById('apCompareChart'),{ type:'bar', data:{ labels:apLabels, datasets:[{ data:apData, backgroundColor:['#006600','#CC0000','#f59e0b','#2563eb','#8b5cf6'], borderRadius:8, borderSkipped:false }] }, options:{ responsive:true, plugins:{legend:{display:false}}, scales:{ y:{beginAtZero:true,grid:{color:'rgba(0,0,0,.04)'}}, x:{grid:{display:false}} } } });
-
+  const lbl=PT_AIRPORTS.map(a=>a.code), dat=PT_AIRPORTS.map(a=>counts[a.code]);
+  destroy('apComp');
+  charts.apComp=new Chart(document.getElementById('cApCompare'),{type:'bar',data:{labels:lbl,datasets:[{data:dat,backgroundColor:['#006600','#CC0000','#f59e0b','#2563eb','#8b5cf6'],borderRadius:8,borderSkipped:false}]},options:{responsive:true,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,grid:{color:'rgba(0,0,0,.04)'}},x:{grid:{display:false}}}}});
   destroy('apRadar');
-  charts.apRadar=new Chart(document.getElementById('apRadarChart'),{ type:'radar', data:{ labels:apLabels, datasets:[{ label:'Report Volume', data:apData, backgroundColor:'rgba(0,102,0,.15)', borderColor:'#006600', pointBackgroundColor:'#006600', pointRadius:4 }] }, options:{ responsive:true, scales:{ r:{ min:0, ticks:{font:{size:10}}, grid:{color:'rgba(0,0,0,.06)'}, pointLabels:{font:{size:12,weight:'700'}} } }, plugins:{legend:{display:false}} } });
+  charts.apRadar=new Chart(document.getElementById('cApRadar'),{type:'radar',data:{labels:lbl,datasets:[{label:'Volume',data:dat,backgroundColor:'rgba(0,102,0,.15)',borderColor:'#006600',pointBackgroundColor:'#006600',pointRadius:5}]},options:{responsive:true,scales:{r:{min:0,ticks:{font:{size:10}},grid:{color:'rgba(0,0,0,.06)'},pointLabels:{font:{size:13,weight:'700'}}}},plugins:{legend:{display:false}}}});
+}
+
+function switchAirport(code){
+  currAP=code;
+  document.getElementById('airportSelector').value=code;
+  document.getElementById('fAirport').value=code;
+  applyFilters();
+  if(connected) buildAirportPage();
+  toast(code?`Filtered to: ${code}`:'Showing all airports','fas fa-plane');
 }
 
 /* ─── HEATMAP ─── */
 function buildHeatmap(){
-  const likelihoods=['Almost Certain','Likely','Possible','Unlikely','Rare'];
-  const consequences=['Insignificant','Minor','Moderate','Major','Catastrophic'];
-  const riskM=[[3,4,5,5,5],[2,3,4,5,5],[1,2,3,4,5],[1,1,2,3,4],[0,1,1,2,3]];
-  const c=cols();
-  const counts=Array.from({length:5},()=>new Array(5).fill(0));
-  FLAT_DATA.forEach(r=>{
-    const sv=String(r[c.severity]||'').toLowerCase();
+  const L=['Almost Certain','Likely','Possible','Unlikely','Rare'];
+  const CO=['Insignificant','Minor','Moderate','Major','Catastrophic'];
+  const R=[[3,4,5,5,5],[2,3,4,5,5],[1,2,3,4,5],[1,1,2,3,4],[0,1,1,2,3]];
+  const c=C(), cnt=Array.from({length:5},()=>new Array(5).fill(0));
+  FLAT.forEach(r=>{
+    const sv=String(r[c.sev]||'').toLowerCase();
     const ci=sv.includes('critical')||sv.includes('catastroph')?4:sv.includes('high')||sv.includes('major')?3:sv.includes('medium')||sv.includes('moderate')?2:sv.includes('low')||sv.includes('minor')?1:2;
-    counts[2][ci]++;
+    cnt[2][ci]++;
   });
-  const grid=document.getElementById('heatmapGrid');
-  grid.innerHTML='';
+  const grid=document.getElementById('hmGrid'); grid.innerHTML='';
   grid.appendChild(Object.assign(document.createElement('div'),{className:'hm-label'}));
-  consequences.forEach(cc=>{ const d=document.createElement('div'); d.className='hm-header'; d.textContent=cc; grid.appendChild(d); });
-  likelihoods.forEach((l,ri)=>{
-    const lbl=document.createElement('div'); lbl.className='hm-label'; lbl.style.fontSize='10px'; lbl.textContent=l; grid.appendChild(lbl);
-    riskM[ri].forEach((lvl,ci)=>{ const cell=document.createElement('div'); cell.className=`hm-cell hm-${lvl}`; cell.textContent=counts[ri][ci]||''; cell.title=`${l} × ${consequences[ci]}: ${counts[ri][ci]||0} records`; grid.appendChild(cell); });
+  CO.forEach(h=>{const d=document.createElement('div');d.className='hm-header';d.textContent=h;grid.appendChild(d);});
+  L.forEach((l,ri)=>{
+    const lb=document.createElement('div');lb.className='hm-label';lb.style.fontSize='9.5px';lb.textContent=l;grid.appendChild(lb);
+    R[ri].forEach((lvl,ci)=>{const cell=document.createElement('div');cell.className=`hm-cell hm-${lvl}`;cell.textContent=cnt[ri][ci]||'';cell.title=`${l} × ${CO[ci]}: risk ${lvl}${cnt[ri][ci]?' ('+cnt[ri][ci]+' records)':''}`;grid.appendChild(cell);});
   });
 }
 
 /* ─── EXPORT ─── */
 function exportCSV(){
-  if(!FILTERED.length){ toast('No data to export','fas fa-exclamation-circle','warn'); return; }
-  const colNames=COLUMNS.map(c=>c.title);
-  const rows=[colNames.join(','),...FILTERED.map(r=>colNames.map(c=>`"${String(r[c]||'').replace(/"/g,'""')}"`).join(','))];
-  const blob=new Blob([rows.join('\n')],{type:'text/csv'});
-  const a=Object.assign(document.createElement('a'),{href:URL.createObjectURL(blob),download:`portugal_safety_${new Date().toISOString().slice(0,10)}.csv`});
+  if(!FILTERED.length){toast('No data to export','fas fa-exclamation-circle','warn');return;}
+  const cols=COLUMNS.map(c=>c.title);
+  const rows=[cols.join(','),...FILTERED.map(r=>cols.map(c=>`"${String(r[c]||'').replace(/"/g,'""')}"`).join(','))];
+  const a=Object.assign(document.createElement('a'),{href:URL.createObjectURL(new Blob([rows.join('\n')],{type:'text/csv'})),download:`portugal_safety_${new Date().toISOString().slice(0,10)}.csv`});
   a.click(); URL.revokeObjectURL(a.href);
-  toast('CSV exported successfully!','fas fa-download');
-}
-
-/* ─── AIRPORT SWITCH ─── */
-let currentAirport='all';
-function switchAirport(code){
-  currentAirport=code;
-  document.getElementById('airportSelector').value=code;
-  document.getElementById('filterAirport').value=code==='all'?'':code;
-  applyFilters();
-  if(dataLoaded) buildAirportPage();
-  toast(code==='all'?'Showing all airports':'Filtered to airport: '+code,'fas fa-plane');
+  toast('CSV exported!','fas fa-download');
 }
 
 /* ─── NAVIGATION ─── */
-const pageTitles={
-  dashboard:   ['Portugal Safety Dashboard','Groundlink HSE — National Airport Operations'],
-  airports:    ['Airport Overview','Comparative safety analysis across all Portuguese airports'],
-  incidents:   ['Incident Register','All incident records — Groundlink Portugal'],
-  nearmiss:    ['Near Miss Register','Near-miss events across all airports'],
-  allrecords:  ['All Safety Records','Complete safety register — all airports'],
-  trends:      ['Trend Analysis','Deep-dive analytics — time, location, severity'],
-  heatmap:     ['Risk Heatmap','Likelihood × Consequence risk matrix'],
-  performance: ['Performance KPIs','Safety KPI scorecard — Groundlink Portugal'],
-  settings:    ['Settings & Data Sources','Connection management and airport sheet configuration'],
-};
-function showPage(name, el){
-  document.querySelectorAll('.page-section').forEach(s=>s.classList.remove('active'));
+const PT={dashboard:['Portugal Safety Dashboard','Groundlink HSE — National Airport Operations'],airports:['Airport Overview','Comparative safety across all Portuguese airports'],incidents:['Incident Register','All incidents — Groundlink Portugal'],nearmiss:['Near Miss Register','Near-miss events across all airports'],allrecords:['All Records','Complete safety register'],trends:['Trend Analysis','Time, location and severity analytics'],heatmap:['Risk Heatmap','Likelihood × Consequence matrix'],performance:['Performance KPIs','Safety KPI scorecard'],settings:['Settings','Connection management and airport sources']};
+function showPage(name,el){
+  document.querySelectorAll('.page-section').forEach(x=>x.classList.remove('active'));
   document.getElementById('page-'+name)?.classList.add('active');
-  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(x=>x.classList.remove('active'));
   if(el) el.classList.add('active');
-  const[t,s]=pageTitles[name]||['Dashboard',''];
-  set('pageTitle',t); set('pageSubtitle',s);
+  const[t,sub]=PT[name]||['Dashboard',''];
+  s('pageTitle',t); s('pageSubtitle',sub);
 }
 
 /* ─── REFRESH ─── */
 async function refreshData(){
-  if(!API_TOKEN||!SHEET_ID){ toast('Not connected — please configure your data source','fas fa-exclamation-circle','warn'); showPage('settings',null); return; }
-  const icon=document.getElementById('refreshIcon'); icon.classList.add('spin');
-  showSplash(); setProgress(10,'Refreshing data from Smartsheet…');
-  try {
-    const data=await fetchWithProxyChain(API_TOKEN,SHEET_ID);
-    setProgress(80,'Updating dashboard…'); await delay(300);
-    processSheetData(data);
-    setProgress(100,'Done!'); await delay(400);
-    hideSplash(); toast('Data refreshed successfully!','fas fa-rotate-right');
-  } catch(e) {
-    hideSplash(); toast('Refresh failed: '+e.message,'fas fa-exclamation-circle','error');
+  if(!TOKEN||!SHEET_ID){toast('Not connected','fas fa-exclamation-circle','warn');showPage('settings',null);return;}
+  const icon=document.getElementById('refreshIcon'); icon.classList.add('spin-anim');
+  showSplash(); setProgress(5,'Refreshing data…');
+  try{
+    const data=await fetchAllRows(TOKEN,SHEET_ID);
+    setProgress(95,'Updating dashboard…'); await delay(200);
+    processData(data); setProgress(100,'Done!'); await delay(500);
+    hideSplash(); toast(`Refreshed — ${FLAT.length} records`,'fas fa-rotate-right');
+  }catch(e){
+    hideSplash(); toast('Refresh failed: '+e.message.split('\n')[0],'fas fa-exclamation-circle','err');
   }
-  icon.classList.remove('spin');
+  icon.classList.remove('spin-anim');
 }
 
-/* ─── SETTINGS RECONNECT ─── */
-function applyNewSettings(){
-  const t=document.getElementById('settingsToken').value.trim();
-  const s=document.getElementById('settingsSheetId').value.trim();
+/* ─── SETTINGS ─── */
+function reconnectFromSettings(){
+  const t=document.getElementById('stToken').value.trim();
+  const sid=document.getElementById('stSheet').value.trim();
   if(t) document.getElementById('apiTokenInput').value=t;
-  if(s) document.getElementById('sheetIdInput').value=s;
+  if(sid) document.getElementById('sheetIdInput').value=sid;
   document.getElementById('setupOverlay').style.display='flex';
+}
+function saveAirportSheets(){
+  const saved=['LIS','OPO','FAO','FNC','PDL'].map((code,i)=>({code,sheetId:document.getElementById(`apSh${i}`).value.trim()})).filter(x=>x.sheetId);
+  if(!saved.length){toast('No airport Sheet IDs entered yet','fas fa-info-circle','warn');return;}
+  sessionStorage.setItem('ap_sheets',JSON.stringify(saved));
+  toast(`${saved.length} airport source${saved.length>1?'s':''} saved — will load on next refresh`,'fas fa-save');
 }
 
 /* ─── INIT ─── */
@@ -1410,9 +1077,9 @@ Chart.defaults.font={family:'Inter',size:12};
 buildHeatmap();
 
 // Restore session
-const st=sessionStorage.getItem('ss_token'), si=sessionStorage.getItem('ss_sheet');
+const st=sessionStorage.getItem('ss_t'), ss=sessionStorage.getItem('ss_s');
 if(st) document.getElementById('apiTokenInput').value=st;
-if(si) document.getElementById('sheetIdInput').value=si;
+if(ss) document.getElementById('sheetIdInput').value=ss;
 </script>
 </body>
 </html>
